@@ -218,7 +218,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .houses-link{display:inline-block;margin-top:1.25rem;color:var(--gold);border-bottom:1px solid currentColor;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;font-weight:400}
 .event-row.lit .event-name{color:var(--gold)}
 .event-row.lit{background:rgba(185,160,105,.06)}
-@media(max-width:900px){.house-row{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:1.25rem}}
+@media(max-width:900px){.house-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.25rem}}
 @media(max-width:560px){.house-panel ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.house-sym{transition:none}}
 
