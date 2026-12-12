@@ -1,0 +1,553 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="s1-whats-possible">
+/* S1 What's Possible: three round push buttons, purple on white */
+.wp-begin{background:#fff;color:#000;text-align:center;display:flex;flex-direction:column;align-items:center;padding:clamp(3.5rem,8vw,6rem) clamp(1.25rem,5vw,5rem);border-top:1px solid #B9A069;border-bottom:1px solid #B9A069}
+.wpb-eyebrow{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.875rem;color:#B9A069;margin-bottom:.85rem}
+.wpb-h{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:.94;color:#000;margin-bottom:1.25rem;max-width:18ch}
+.wpb-h .g{color:#35173F}
+.wp-begin .ns-sub{margin-bottom:.35rem}
+.wpb-body{font-family:'Montserrat',Helvetica,sans-serif;font-weight:400;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.6;color:#000;max-width:36ch;margin-bottom:clamp(2rem,4vw,2.75rem)}
+.wpb-row{display:flex;justify-content:center;align-items:center;gap:clamp(1rem,3vw,2.5rem);width:100%}
+.wpb-btn{--d:clamp(170px,15vw,200px);flex:none;width:var(--d);height:var(--d);border-radius:50%;display:block;cursor:pointer;transition:transform .15s ease,filter .3s ease;-webkit-tap-highlight-color:transparent}
+.wpb-btn{position:relative}.wpb-btn svg{width:100%;height:100%;display:block}.wpb-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22%;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.1;color:#B9A069}
+.wpb-arc{font-family:'Montserrat',Helvetica,sans-serif;font-weight:500;font-size:18px;letter-spacing:1.6px;fill:#B9A069}
+.wpb-btn:hover{filter:brightness(1.35);transform:translateY(-2px)}
+.wpb-btn:active{transform:scale(.95);filter:brightness(1.1)}
+.wpb-btn:focus-visible{outline:2px solid #35173F;outline-offset:6px}
+.wpb-all{margin-top:clamp(2rem,4vw,2.75rem);font-family:'Montserrat',Helvetica,sans-serif;font-weight:400;font-size:.95rem;color:#35173F;text-decoration:underline;text-decoration-color:rgba(53,23,63,.35);text-underline-offset:.35em;max-width:30ch}
+.wpb-all:hover{text-decoration-color:#35173F}
+@media(max-width:600px){.wp-begin{padding-left:1rem;padding-right:1rem}.wpb-row{flex-wrap:wrap;gap:1rem .75rem}.wpb-btn{--d:158px}.wpb-all{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){.wpb-btn{transition:none}}
+.wp-begin .ns-sub{font-style:normal;font-family:'Montserrat',Helvetica,sans-serif;font-weight:500;font-size:clamp(1.05rem,1.4vw,1.2rem);color:#35173F;margin:0 0 .35rem}
+.wp-begin *{box-sizing:border-box}
+.wp-begin p,.wp-begin h2{margin-top:0}
+</style>
+</head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events | NAVA Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;--white:#fff;--purple:#35173F;--purple-hover:#3F1B4A;--purple-pressed:#76597C;--gold:#B9A069;--subtle:#B59EB9;--tint:#F3F0F4;--tint-mid:#EEE8EF;
+  --font-display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --font-text:'Montserrat',Helvetica,Arial,sans-serif;
+  --font-quote:'Playfair Display',Georgia,serif;
+  --fs-eyebrow:clamp(.85rem,1.2vw,1rem);--fs-section:clamp(2.25rem,5vw,4rem);--fs-subline:clamp(1.2rem,1.7vw,1.5rem);--fs-body:clamp(1.05rem,1.35vw,1.25rem);
+  --pad:clamp(1.25rem,5vw,5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:var(--font-text);font-weight:300;font-size:var(--fs-body);line-height:1.6}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:var(--fs-eyebrow);line-height:1.2;color:var(--gold);margin-bottom:.85rem}
+.h2{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:var(--fs-section);line-height:.94}
+.gold{color:var(--gold)}
+
+/* ── NAV ── */
+.site{background:#000}
+header.nv-head,header.nv-head *{box-sizing:border-box;margin:0}
+header.nv-head{display:block;position:relative;z-index:200;width:100%;background:#000;color:#fff;font-family:var(--font-text);font-weight:300;line-height:1.6}
+header.nv-head .nv-nav{max-width:1200px;margin:0 auto;padding:1.3rem var(--pad);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header.nv-head .nv-logo{display:flex;cursor:pointer}
+header.nv-head .nv-logo img{height:28px;width:auto;display:block}
+header.nv-head .nv-menu{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem}
+header.nv-head .nv-menu a{color:#fff;text-decoration:none;cursor:pointer}
+header.nv-head .nv-menu a.nv-quiet{color:#bdbdbd;font-weight:400}
+header.nv-head .nv-menu a[aria-current="page"]{color:var(--gold)}
+header.nv-head .nv-menu a.nv-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--gold);color:#000;font-weight:400;font-size:.85rem;padding:.7rem 1.7rem;min-height:44px;white-space:nowrap;transition:box-shadow .2s}
+header.nv-head .nv-menu a.nv-btn:hover{box-shadow:inset 0 0 0 2px #000}
+header.nv-head .nv-toggle{display:none;background:none;border:0;cursor:pointer;padding:.5rem;color:#fff;line-height:1}
+header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
+@media(max-width:768px){header.nv-head .nv-toggle{display:flex;align-items:center}header.nv-head .nv-nav{position:relative;flex-wrap:nowrap}header.nv-head .nv-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#000;border-top:1px solid rgba(185,160,105,.3);flex-direction:column;align-items:flex-start;padding:1.25rem var(--pad);gap:.9rem;z-index:200}header.nv-head .nv-menu.is-open{display:flex}}
+
+/* ── HERO BANNER ── */
+.banner{position:relative;min-height:clamp(560px,82vh,820px);overflow:hidden;background:#000;display:flex;align-items:center}
+.banner .photo{position:absolute;top:0;height:100%;width:72%;object-fit:cover}
+.banner.right .photo{right:0;object-position:center}
+.banner.right .fade{background:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 18%,rgba(0,0,0,.9) 26%,rgba(0,0,0,.75) 33%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.35) 47%,rgba(0,0,0,.18) 54%,rgba(0,0,0,.07) 61%,rgba(0,0,0,0) 68%)}
+.banner .fade{position:absolute;inset:0}
+.banner .content{position:relative;z-index:2;padding:var(--pad);max-width:44%;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hero-h{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:clamp(3rem,8vw,7.5rem);line-height:.9}
+.subline-p{font-family:var(--font-quote);font-style:italic;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.35;max-width:28ch;margin-top:1.2rem}
+.actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-family:var(--font-text);font-weight:400;text-transform:uppercase;letter-spacing:.08em;border:0;cursor:pointer;white-space:nowrap;font-size:1rem;padding:1rem 2.4rem;min-height:48px;transition:box-shadow .2s,background-color .2s,color .2s,transform .1s}
+.btn-lg{font-size:1.1rem;padding:1.2rem 2.9rem;min-height:56px}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:#000}.btn-gold:hover{box-shadow:inset 0 0 0 2px #000}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}.btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+/* Hero photo placeholder */
+.banner-ph{position:absolute;top:0;right:0;width:72%;height:100%;background:linear-gradient(135deg,#0d0d0d 0%,#1a1208 50%,#0d0d0d 100%);display:flex;align-items:center;justify-content:center}
+.banner-ph span{font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(185,160,105,.35)}
+@media(max-width:760px){.banner{flex-direction:column;align-items:stretch;min-height:0}.banner-ph{position:relative;width:100%;height:62vw;min-height:280px}.banner .fade{inset:auto 0 0 0;top:0;height:62vw;min-height:280px;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 22%,transparent 50%)!important}.banner .content{max-width:none;margin:0}}
+
+/* ── NOTE-SPLIT ── */
+.note-split{display:grid;grid-template-columns:1fr 1fr;background:#fff;color:#000;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.ns-photo{position:relative;min-height:clamp(420px,52vw,760px);border-right:1px solid var(--gold);overflow:hidden;background:#f0ece4;display:flex;align-items:center;justify-content:center}
+.ns-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.ns-ph{font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(53,23,63,.3)}
+.ns-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(2.5rem,6vw,6rem) clamp(1.5rem,5vw,5.5rem)}
+.ns-text .eyebrow{color:var(--gold);margin:0}
+.ns-text .h2{color:var(--purple);margin-top:.85rem}
+.ns-rule{width:64px;height:1px;background:var(--gold);margin:1.6rem 0}
+.ns-body{max-width:46ch;color:#111;font-size:var(--fs-body);line-height:1.6}
+.ns-sub{font-family:var(--font-quote);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.3;color:var(--purple);margin-top:.9rem}
+@media(max-width:760px){.note-split{grid-template-columns:1fr}.ns-photo{min-height:110vw;border-right:0;border-bottom:1px solid var(--gold)}}
+
+/* ── BENTO GRID ── */
+.bento-section{max-width:1200px;margin:0 auto;padding:72px var(--pad)}
+.bento-section+.bento-section{border-top:1px solid rgba(185,160,105,.2)}
+.bento-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.bento-desc{font-size:.95rem;color:#9a9488;max-width:28ch;line-height:1.6;text-align:right}
+.bento-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bento-grid.online .bc-wrap:nth-child(1){grid-column:span 2}
+.bento-grid.inperson .bc-wrap:nth-child(3){grid-column:span 2}
+.bento-grid.tour .bc-wrap:nth-child(3){grid-column:span 2}
+.bc-wrap{perspective:1000px;cursor:pointer}
+.bc-inner{position:relative;width:100%;min-height:380px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.bento-grid.online .bc-wrap:nth-child(1) .bc-inner,
+.bento-grid.inperson .bc-wrap:nth-child(3) .bc-inner,
+.bento-grid.tour .bc-wrap:nth-child(3) .bc-inner{min-height:460px}
+.bc-wrap.flipped .bc-inner{transform:rotateY(180deg)}
+.bc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden}
+.bc-face.back{transform:rotateY(180deg)}
+
+/* Front face */
+.bc-front{position:relative;width:100%;height:100%;min-height:inherit;border-radius:16px;overflow:hidden;border:1px solid rgba(185,160,105,.2);transition:border-color .25s;background:#111}
+.bc-wrap:hover .bc-front{border-color:rgba(185,160,105,.5)}
+.bc-img{display:block;width:100%;height:100%;min-height:380px;object-fit:cover;object-position:center}
+.bento-grid.online .bc-wrap:nth-child(1) .bc-img,
+.bento-grid.inperson .bc-wrap:nth-child(3) .bc-img,
+.bento-grid.tour .bc-wrap:nth-child(3) .bc-img{min-height:460px}
+.bc-ph{width:100%;height:100%;min-height:inherit;background:linear-gradient(160deg,#111 0%,#1a150a 60%,#0d0d0d 100%);display:flex;align-items:center;justify-content:center}
+.bc-ph span{font-family:var(--font-display);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(185,160,105,.25)}
+.bc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.08) 100%)}
+.bc-txt{position:absolute;bottom:0;left:0;right:0;padding:24px 28px}
+.bc-eyebrow{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--gold);margin-bottom:6px}
+.bc-name{font-family:var(--font-quote);font-size:28px;font-weight:400;letter-spacing:.03em;color:#fff;line-height:1.1;margin-bottom:4px}
+.bento-grid.online .bc-wrap:nth-child(1) .bc-name,
+.bento-grid.inperson .bc-wrap:nth-child(3) .bc-name,
+.bento-grid.tour .bc-wrap:nth-child(3) .bc-name{font-size:34px}
+.bc-phrase{font-family:var(--font-quote);font-size:14px;font-style:italic;color:rgba(255,255,255,.65);margin-bottom:16px}
+.bc-hint{font-family:var(--font-display);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(185,160,105,.55)}
+
+/* Back face */
+.bc-back{background:#0d0d0d;border:1px solid rgba(185,160,105,.4);border-radius:16px;height:100%;min-height:380px;padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.bento-grid.online .bc-wrap:nth-child(1) .bc-back,
+.bento-grid.inperson .bc-wrap:nth-child(3) .bc-back,
+.bento-grid.tour .bc-wrap:nth-child(3) .bc-back{min-height:460px}
+.bb-eyebrow{font-family:var(--font-display);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.bb-title{font-family:var(--font-quote);font-size:28px;font-weight:400;letter-spacing:.03em;color:#fff;line-height:1.1}
+.bb-phrase{font-family:var(--font-quote);font-size:16px;font-style:italic;color:#9a9488}
+.bb-detail{font-family:var(--font-text);font-size:.95rem;color:#9a9488;line-height:1.7;flex:1}
+.bb-price{font-family:var(--font-text);font-size:.95rem;font-weight:500;color:#fff}
+.bb-cta{margin-top:auto}
+.bb-cta a{display:inline-flex;align-items:center;background:var(--gold);color:#000;font-family:var(--font-display);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:11px 22px;border-radius:999px;transition:background .2s}
+.bb-cta a:hover{background:#CDB87E}
+
+/* What&rsquo;s Possible */
+.wp-wrap{max-width:1200px;margin:0 auto;padding:48px var(--pad) 80px;text-align:center;border-top:1px solid rgba(185,160,105,.2)}
+.wp-wrap p{font-family:var(--font-quote);font-style:italic;font-size:1.1rem;color:#9a9488;margin-bottom:1.5rem}
+
+/* Responsive */
+@media(max-width:900px){
+  .bento-grid{grid-template-columns:repeat(2,1fr)}
+  .bento-grid.online .bc-wrap:nth-child(1),
+  .bento-grid.inperson .bc-wrap:nth-child(3),
+  .bento-grid.tour .bc-wrap:nth-child(3){grid-column:span 2}
+  .bc-inner,.bento-grid.online .bc-wrap:nth-child(1) .bc-inner,
+  .bento-grid.inperson .bc-wrap:nth-child(3) .bc-inner,
+  .bento-grid.tour .bc-wrap:nth-child(3) .bc-inner{min-height:340px}
+  .bc-img,.bc-back,.bc-ph{min-height:340px!important}
+  .bento-desc{text-align:left}
+}
+@media(max-width:540px){
+  .bento-section{padding:48px 20px}
+  .bento-grid{grid-template-columns:1fr;gap:10px}
+  .bento-grid.online .bc-wrap:nth-child(1),
+  .bento-grid.inperson .bc-wrap:nth-child(3),
+  .bento-grid.tour .bc-wrap:nth-child(3){grid-column:span 1}
+  .bc-inner,.bc-img,.bc-back,.bc-ph{min-height:300px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header class="nv-head"><nav class="nv-nav" aria-label="Main"><button class="nv-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><a class="nv-logo" href="/" aria-label="NAVA Vision home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNy42MyAtMzcuNjMgMTk1Ni41NSA0OTcuMTkiIHdpZHRoPSIxOTU3IiBoZWlnaHQ9IjQ5NyI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE4LjA1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkuMDMsNDEyLjEyIFY5LjgzIEwxOTMuMzcsMTkxLjk1Ij48L3BhdGg+PHBhdGggZD0iTTIzMS44OSwyMzAuMDAgTDQxNi4yMyw0MTIuMTIgVjkuODMiPjwvcGF0aD48L2c+PGNpcmNsZSBjeD0iOS4wMyIgY3k9IjQxMi4xMiIgcj0iOS4wMyIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNDE2LjIzIiBjeT0iOS44MyIgcj0iOS4wMyIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGcgZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIyLjYwIC0zLjAwKSI+PHBhdGggZD0iTTkyNy40OCw0Ljc1NGMtMy41My0yLjU3NC04LjQ4OS0yLjI5OC0xMS42NzQsMC44OUw1MTEuOTExLDQwOS41MzhjLTMuNTI1LDMuNTI1LTMuNTI1LDkuMjQsMCwxMi43NjUgYzMuNTI1LDMuNTIzLDkuMjQsMy41MjMsMTIuNzYzLDBsMTk1LjM0NC0xOTUuMzQ0bDE5NS4zMzksMTk1LjM0NGMyLjk4NiwyLjk4NCw3LjUyNywzLjQxMiwxMC45OTMsMS4zNDEgYzMuNTktMS4xOTEsNi4xOTctNC41MzYsNi4xOTctOC41MjhWMTIuODI5QzkzMi41NDcsOS4yNzIsOTMwLjQ3MSw2LjIyNCw5MjcuNDgsNC43NTQgTTkxNC40OTYsMzIuNDgxdjM2My40MzFMNzMyLjc4LDIxNC4xOTcgTDkxNC40OTYsMzIuNDgxeiI+PC9wYXRoPjxwYXRoIGQ9Ik0xNDE1LjkwNCw1LjY0NGMtMy41MjUtMy41MjUtOS4yNC0zLjUyNS0xMi43NjUsMGwtMzkwLjQ2MSwzOTAuNDYyVjEyLjgyOGMwLTQuOTg1LTQuMDQxLTkuMDI2LTkuMDI2LTkuMDI2IGMtNC45ODUsMC05LjAyNiw0LjA0MS05LjAyNiw5LjAyNnY0MDIuMjg4YzAsNC4xNjUsMi44MzQsNy42MzMsNi42NjksOC42NzVjMy40MywxLjg4OCw3LjgwOSwxLjQxOCwxMC43MTUtMS40ODhsNDAzLjg5NC00MDMuODk0IEMxNDE5LjQyOSwxNC44ODQsMTQxOS40MjksOS4xNjksMTQxNS45MDQsNS42NDQiPjwvcGF0aD48cGF0aCBkPSJNMTkwMS4yNjQsNDA5LjUzOUwxNDk3LjM2OSw1LjY0NWMtMy4xODUtMy4xODctOC4xNDQtMy40NjMtMTEuNjc0LTAuODkgYy0yLjk5MSwxLjQ3LTUuMDY3LDQuNTE4LTUuMDY3LDguMDc0djQwMi4yODhjMCwzLjk4OSwyLjYwNyw3LjMzNyw2LjE5Nyw4LjUyOGMzLjQ2NiwyLjA3MSw4LjAwNywxLjY0MywxMC45OTMtMS4zNDQgbDE5NS4zMzktMTk1LjM0MmwxOTUuMzQ0LDE5NS4zNDJjMy41MjMsMy41MjUsOS4yMzcsMy41MjUsMTIuNzYzLDBDMTkwNC43ODksNDE4Ljc3OSwxOTA0Ljc4OSw0MTMuMDYyLDE5MDEuMjY0LDQwOS41MzkgTTE0OTguNjc5LDM5NS45MTNWMzIuNDgybDE4MS43MTUsMTgxLjcxNUwxNDk4LjY3OSwzOTUuOTEzeiI+PC9wYXRoPjwvZz48L3N2Zz4=" alt="NAVA"></a><div class="nv-menu"><a href="/events" aria-current="page">Events</a><a href="/#launch">Work With Me</a><a href="/#launch">Mirrorballing&trade;</a><a href="/#launch">About NAVA</a><a class="nv-quiet" href="/#launch">My Events</a><a class="nv-btn" href="/#launch">What&rsquo;s Possible</a></div></nav></header>
+<script>(function(){var h=document.currentScript.previousElementSibling,t=h.querySelector('.nv-toggle'),m=h.querySelector('.nv-menu'),b='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',x='<line x1="3" y1="6" x2="21" y2="18"/><line x1="3" y1="18" x2="21" y2="6"/>';function s(o){m.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');t.querySelector('svg').innerHTML=o?x:b;}t.addEventListener('click',function(){s(!m.classList.contains('is-open'));});})();</script>
+
+<main>
+
+<!-- ── HERO ── -->
+<section class="banner right" aria-label="Hero">
+  <!-- PHOTO: Add Nava on stage image here (see original Events Landing) -->
+  <img class="photo" src="img/hero.webp" alt="Nava on stage">
+  <div class="fade"></div>
+  <div class="content">
+    <p class="eyebrow">Events</p>
+    <h1 class="hero-h">Dream <span class="gold">louder.</span></h1>
+    <p class="subline-p">Untangle your history. Free your future.</p>
+    <div class="actions"><a class="btn btn-gold btn-lg" href="#online">Online events</a><a class="btn btn-ghost btn-lg" href="#dancing-zen">In-person events</a></div>
+  </div>
+</section>
+
+<!-- ── NOTE-SPLIT ── -->
+<section class="note-split" aria-label="Our principle">
+  <div class="ns-photo">
+    <img src="img/notesplit.webp" alt="Nava" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center">
+  </div>
+  <div class="ns-text">
+    <p class="eyebrow">Our principle</p>
+    <div class="ns-rule"></div>
+    <h2 class="h2" style="color:var(--purple)">Guided<br>Unpredictability</h2>
+    <p class="ns-sub">Direction and disruption at the same time.</p>
+    <div class="ns-rule"></div>
+    <p class="ns-body" style="font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:1.05rem;line-height:1.65;color:#111">People see things they&rsquo;ve never seen before.</p>
+  </div>
+</section>
+
+<!-- ── ONLINE EVENTS ── -->
+<section class="bento-section" id="online">
+  <div class="bento-hdr">
+    <div>
+      <p class="eyebrow">Events</p>
+      <h2 class="h2">Online</h2>
+    </div>
+    <p class="bento-desc">Accessible from anywhere &mdash; from $69<br><a href="/events/online" style="display:inline-block;margin-top:8px;color:var(--gold);font-family:var(--font-display);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor">All online events &rarr;</a></p>
+  </div>
+  <div class="bento-grid online">
+
+    <!-- Disruptions (featured) -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Disruptions">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/disruptions.webp" alt="Disruptions">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Collective</p>
+              <h3 class="bc-name">Disruptions</h3>
+              <p class="bc-phrase">I&rsquo;m shaken.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Online &middot; Collective &middot; Challenge: Disrupting</p>
+            <p class="bb-title">Disruptions</p>
+            <p class="bb-phrase">I&rsquo;m shaken.</p>
+            <p class="bb-detail">Eight events that shake the stories you&rsquo;ve been living by. Join live with others from anywhere in the world.</p>
+            <p class="bb-price">From $69 USD</p>
+            <div class="bb-cta"><a href="/#launch">Explore Disruptions</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thresholds -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Thresholds">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/thresholds.webp" alt="Thresholds">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Collective</p>
+              <h3 class="bc-name">Thresholds</h3>
+              <p class="bc-phrase">I&rsquo;m ready.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Online &middot; Collective &middot; Challenge: Challenging</p>
+            <p class="bb-title">Thresholds</p>
+            <p class="bb-phrase">I&rsquo;m ready.</p>
+            <p class="bb-detail">Eight events held at the edge of what you know. For when you know something has to change.</p>
+            <p class="bb-price">From $69 USD</p>
+            <div class="bb-cta"><a href="/#launch">Explore Thresholds</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rites -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Rites">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/rites.webp" alt="Rites">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Guided</p>
+              <h3 class="bc-name">Rites</h3>
+              <p class="bc-phrase">I&rsquo;m changing.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Online &middot; Guided &middot; Challenge: Gentle</p>
+            <p class="bb-title">Rites</p>
+            <p class="bb-phrase">I&rsquo;m changing.</p>
+            <p class="bb-detail">Eight guided rites for the moments that don&rsquo;t come with a ceremony. Live online, with no interaction with other people.</p>
+            <p class="bb-price">From $69 USD</p>
+            <div class="bb-cta"><a href="/#launch">Explore Rites</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── AT DANCING ZEN ── -->
+<section class="bento-section" id="dancing-zen">
+  <div class="bento-hdr">
+    <div>
+      <p class="eyebrow">Events</p>
+      <h2 class="h2">At Dancing Zen</h2>
+    </div>
+    <p class="bento-desc">Adelaide &mdash; in person<br><a href="/events/in-person" style="display:inline-block;margin-top:8px;color:var(--gold);font-family:var(--font-display);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor">All in-person events &rarr;</a></p>
+  </div>
+  <div class="bento-grid inperson">
+
+    <!-- Reckonings -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Reckonings">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/reckonings.webp" alt="Reckonings">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Beginner</p>
+              <h3 class="bc-name">Reckonings</h3>
+              <p class="bc-phrase">I&rsquo;m facing it.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Dancing Zen &middot; Adelaide &middot; Challenge: Challenging</p>
+            <p class="bb-title">Reckonings</p>
+            <p class="bb-phrase">I&rsquo;m facing it.</p>
+            <p class="bb-detail">Your first constellation. Eight events designed for those new to this work and ready to begin.</p>
+            <p class="bb-price">$89</p>
+            <div class="bb-cta"><a href="/#launch">Explore Reckonings</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catalysts -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Catalysts">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/catalysts.webp" alt="Catalysts">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Experienced</p>
+              <h3 class="bc-name">Catalysts</h3>
+              <p class="bc-phrase">I&rsquo;m moving.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Dancing Zen &middot; Adelaide &middot; Challenge: Challenging</p>
+            <p class="bb-title">Catalysts</p>
+            <p class="bb-phrase">I&rsquo;m moving.</p>
+            <p class="bb-detail">Eight events for experienced constellators ready to go deeper. Intimate groups of eight.</p>
+            <p class="bb-price">$89</p>
+            <div class="bb-cta"><a href="/#launch">Explore Catalysts</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anchors (featured) -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Anchors">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/anchors.webp" alt="Anchors" style="object-position:center top">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Experiential</p>
+              <h3 class="bc-name">Anchors</h3>
+              <p class="bc-phrase">I&rsquo;m held.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">Dancing Zen &middot; Adelaide &middot; Challenge: Disrupting</p>
+            <p class="bb-title">Anchors</p>
+            <p class="bb-phrase">I&rsquo;m held.</p>
+            <p class="bb-detail">Intimate constellation sessions of eight. A small group, a held space, and room to go where you need to go.</p>
+            <p class="bb-price">$89 &middot; refunded after attending</p>
+            <div class="bb-cta"><a href="/#launch">Explore Anchors</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ON TOUR ── -->
+<section class="bento-section">
+  <div class="bento-hdr">
+    <div>
+      <p class="eyebrow">Events</p>
+      <h2 class="h2">On Tour</h2>
+    </div>
+    <p class="bento-desc">Live events &mdash; in the room</p>
+  </div>
+  <div class="bento-grid tour">
+
+    <!-- LA -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Bright Lights, Lonely City Los Angeles">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/brightlights.webp" alt="Bright Lights, Lonely City">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Los Angeles</p>
+              <h3 class="bc-name">Bright Lights,<br>Lonely City</h3>
+              <p class="bc-phrase">I&rsquo;m brave.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">On Tour &middot; Los Angeles</p>
+            <p class="bb-title">Bright Lights,<br>Lonely City</p>
+            <p class="bb-detail">A live event in the city. Come as you are.</p>
+            <div class="bb-cta"><a href="#">See event details</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sydney -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Bright Lights, Lonely City Sydney">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/brightlights-sydney.webp" alt="Bright Lights, Lonely City">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Sydney</p>
+              <h3 class="bc-name">Bright Lights,<br>Lonely City</h3>
+              <p class="bc-phrase">I&rsquo;m brave.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">On Tour &middot; Sydney</p>
+            <p class="bb-title">Bright Lights,<br>Lonely City</p>
+            <p class="bb-detail">A live event in the city. Come as you are.</p>
+            <div class="bb-cta"><a href="#">See event details</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adelaide (featured) -->
+    <div class="bc-wrap" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="AI TikTok and All That Jazz">
+      <div class="bc-inner">
+        <div class="bc-face front">
+          <div class="bc-front">
+            <img class="bc-img" src="img/aitiktok.webp" alt="AI TikTok and All That Jazz">
+            <div class="bc-overlay"></div>
+            <div class="bc-txt">
+              <p class="bc-eyebrow">Adelaide</p>
+              <h3 class="bc-name">AI TikTok and<br>All That Jazz</h3>
+              <p class="bc-phrase">I see it all.</p>
+              <p class="bc-hint">Tap to explore &rsaquo;</p>
+            </div>
+          </div>
+        </div>
+        <div class="bc-face back">
+          <div class="bc-back">
+            <p class="bb-eyebrow">On Tour &middot; Adelaide</p>
+            <p class="bb-title">AI TikTok and<br>All That Jazz</p>
+            <p class="bb-detail">A live event about creativity, identity and the age we&rsquo;re actually in. Intimate.</p>
+            <div class="bb-cta"><a href="#">See event details</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHAT'S POSSIBLE CLOSER ── -->
+<section class="wp-begin" aria-labelledby="wp-h">
+  <p class="wpb-eyebrow">What&rsquo;s Possible</p>
+  <h2 class="wpb-h" id="wp-h">Where would you like to <span class="g">begin?</span></h2>
+  <p class="ns-sub">Go with your gut.</p>
+  <p class="wpb-body">Wherever you choose to start is where your constellation begins.</p>
+  <div class="wpb-row">
+      <a class="wpb-btn" href="/#launch" aria-label="What&#8217;s weighing on me"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg1)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What&rsquo;s weighing on&nbsp;me</span></a>
+      <a class="wpb-btn" href="/#launch" aria-label="What I&#8217;d love more of"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg2)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What I&rsquo;d love more&nbsp;of</span></a>
+      <a class="wpb-btn" href="/#launch" aria-label="What matters to me"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg3)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What matters to&nbsp;me</span></a>
+  </div>
+  <a class="wpb-all" href="/#launch">Browse all 65: events, tours, 1:1 and collaborations &rarr;</a>
+</section>
+
+<!-- ── GOOD QUESTIONS (Events FAQs 9&ndash;15, FAQs and metadata sheet) ── -->
+<style>.gq{background:#000;color:#fff;padding:clamp(4rem,10vw,8rem) 0}.gq .faqwrap{max-width:900px}.gq .h2{margin-bottom:2rem}.gq details{border-top:1px solid rgba(185,160,105,.45)}.gq details:last-child{border-bottom:1px solid rgba(185,160,105,.45)}.gq summary{cursor:pointer;list-style:none;padding:1.2rem 2.2rem 1.2rem 0;position:relative;font-weight:500;font-size:clamp(1rem,1.3vw,1.15rem)}.gq summary::-webkit-details-marker{display:none}.gq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.5rem;font-weight:300}.gq details[open] summary::after{content:"\2212"}.gq p{padding:0 0 1.4rem;max-width:62ch;color:#e8e8e8}</style>
+<section class="gq" id="good-questions" aria-labelledby="gqh">
+  <div class="wrap faqwrap">
+    <h2 class="h2" id="gqh">Good Questions</h2>
+    <details open><summary>Do I need to know my family history?</summary><p>No. Constellations work with what&rsquo;s present in you now, not with documents or family trees. Many people come knowing very little about their ancestors and see more than they expected.</p></details>
+    <details><summary>What actually happens at an event?</summary><p>It depends on the format, and every event page tells you exactly what to expect. Online collective events run for two hours online with 4 to 12 people, and close quietly, in reflection. Rites are guided online events of 2 hours, with no interaction with other people. In-person events bring people into the same room, from small sessions at Dancing Zen in Adelaide to large gatherings on tour in Los Angeles.</p></details>
+    <details><summary>Do I have to share personal things in front of others?</summary><p>Only as much as you choose. In a constellation you represent something or someone and respond through your body, rather than telling your story. Every event is rated for its Degree of Challenge, and the gentlest need no interaction at all.</p></details>
+    <details><summary>What is the Degree of Challenge?</summary><p>Every event is rated, so you choose the depth before you begin. Carefully held, not trigger-free. Level 1 Gentle: no interaction required. You work privately, guided by NAVA. Level 2 Stirring: brief, low-stakes interaction. Activation by people, places and things may surface. Level 3 Challenging: familiar ways of seeing may be interrupted or unsettled. Level 4 Disrupting: discomfort, resistance or activation is likely. Rites are Gentle. Thresholds, Reckonings and Catalysts are Challenging. Disruptions and Anchors are Disrupting.</p></details>
+    <details><summary>Which events suit my experience level?</summary><p>Online events (Disruptions, Thresholds and Rites) are open to all levels. In person at Dancing Zen, Reckonings are for beginners, Catalysts are for experienced constellators, and Anchors are experiential.</p></details>
+    <details><summary>Online, in person or 1:1?</summary><p>Online events give you your own space with shared direction, from wherever you are. In-person events put you in the room with others, where the pattern can be seen and felt. A 1:1 Vision Constellation is just you, exploring beyond what you&rsquo;ve inherited into a vision uniquely your own.</p></details>
+    <details><summary>I&rsquo;ve never done a constellation. Is that okay?</summary><p>Yes. Many people come to their first constellation without knowing what one is. Every online collective event begins with a short demonstration, and newcomers can choose what to represent from a list. You don&rsquo;t need to prepare, perform or have the right words.</p></details>
+    <details><summary>What will I leave with?</summary><p>A different view of where you stand. Most people leave seeing something about their life they couldn&rsquo;t see on the way in.</p></details>
+    <details><summary>What if I&rsquo;m adopted, estranged or don&rsquo;t know my family?</summary><p>You&rsquo;re welcome, and you don&rsquo;t need any family information to take part. Constellations work with what is present in you now, not with records or family trees, and some people come precisely because their history is missing or unsafe. If you&rsquo;re looking for family connections in Australia, Link-Up services support members of the Stolen Generations, and Forced Adoption Support Services help people affected by past adoption practices.</p></details>
+  </div>
+</section>
+
+</main>
+
+<script>
+document.querySelectorAll('.bc-wrap').forEach(c=>{
+  c.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();c.classList.toggle('flipped');}
+  });
+});
+</script>
+<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/photography-and-media", "/privacy", "/website-terms"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
+</body>
+</html>
+
+</body></html>

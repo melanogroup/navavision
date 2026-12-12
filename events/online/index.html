@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online events | NAVA Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style id="s1-whats-possible">
+/* S1 What's Possible: three round push buttons, purple on white */
+.wp-begin{background:#fff;color:#000;text-align:center;display:flex;flex-direction:column;align-items:center;padding:clamp(3.5rem,8vw,6rem) clamp(1.25rem,5vw,5rem);border-top:1px solid #B9A069;border-bottom:1px solid #B9A069}
+.wpb-eyebrow{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.875rem;color:#B9A069;margin-bottom:.85rem}
+.wpb-h{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:.94;color:#000;margin-bottom:1.25rem;max-width:18ch}
+.wpb-h .g{color:#35173F}
+.wp-begin .ns-sub{margin-bottom:.35rem}
+.wpb-body{font-family:'Montserrat',Helvetica,sans-serif;font-weight:400;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.6;color:#000;max-width:36ch;margin-bottom:clamp(2rem,4vw,2.75rem)}
+.wpb-row{display:flex;justify-content:center;align-items:center;gap:clamp(1rem,3vw,2.5rem);width:100%}
+.wpb-btn{--d:clamp(170px,15vw,200px);flex:none;width:var(--d);height:var(--d);border-radius:50%;display:block;cursor:pointer;transition:transform .15s ease,filter .3s ease;-webkit-tap-highlight-color:transparent}
+.wpb-btn{position:relative}.wpb-btn svg{width:100%;height:100%;display:block}.wpb-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22%;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.1;color:#B9A069}
+.wpb-arc{font-family:'Montserrat',Helvetica,sans-serif;font-weight:500;font-size:18px;letter-spacing:1.6px;fill:#B9A069}
+.wpb-btn:hover{filter:brightness(1.35);transform:translateY(-2px)}
+.wpb-btn:active{transform:scale(.95);filter:brightness(1.1)}
+.wpb-btn:focus-visible{outline:2px solid #35173F;outline-offset:6px}
+.wpb-all{margin-top:clamp(2rem,4vw,2.75rem);font-family:'Montserrat',Helvetica,sans-serif;font-weight:400;font-size:.95rem;color:#35173F;text-decoration:underline;text-decoration-color:rgba(53,23,63,.35);text-underline-offset:.35em;max-width:30ch}
+.wpb-all:hover{text-decoration-color:#35173F}
+@media(max-width:600px){.wp-begin{padding-left:1rem;padding-right:1rem}.wpb-row{flex-wrap:wrap;gap:1rem .75rem}.wpb-btn{--d:158px}.wpb-all{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){.wpb-btn{transition:none}}
+.wp-begin .ns-sub{font-style:normal;font-family:'Montserrat',Helvetica,sans-serif;font-weight:500;font-size:clamp(1.05rem,1.4vw,1.2rem);color:#35173F;margin:0 0 .35rem}
+.wp-begin *{box-sizing:border-box}
+.wp-begin p,.wp-begin h2{margin-top:0}
+</style>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu" onclick="var m=document.getElementById('nav-menu');var open=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',open?'false':'true');m.classList.toggle('open',!open);this.setAttribute('aria-label',open?'Open menu':'Close menu')">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="nav-logo" href="/" style="color:inherit;text-decoration:none">NAVA</a>
+  <div class="nav-menu" id="nav-menu">
+    <a href="/events">Events</a>
+    <a href="/#launch">Work With Me</a>
+    <a>Mirrorballing&trade;</a>
+    <a>About NAVA</a>
+    <a class="quiet" href="/#launch">My Events</a>
+    <a class="btn-sm" href="/#launch">What&rsquo;s Possible</a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section class="banner" aria-label="Online events">
+  <img class="photo" src="images/banner-online.webp" srcset="images/banner-online-800.webp 800w, images/banner-online.webp 1600w" sizes="(max-width:760px) 100vw, 72vw" width="1600" height="900" alt="NAVA, in black and white, with a pen balanced on her lip" fetchpriority="high" decoding="async">
+  <div class="fade"></div>
+  <div class="content">
+    <p class="hero-eyebrow">Online events</p>
+    <h1 class="hero-h">Walking alone&hellip; <span class="g">together.</span></h1>
+    <p class="hero-sub">If you&rsquo;ve landed here, we&rsquo;re all going the same way.</p>
+    <p class="hero-sub">Just getting there in our <span class="u">own</span>&nbsp;way.</p>
+  </div>
+</section>
+
+<!-- HOUSE ANCHOR -->
+<section class="houses" aria-label="What matters to me">
+  <div class="houses-top">
+    <p class="houses-eyebrow">What matters to me</p>
+    <a class="houses-link" href="/#launch">What&rsquo;s Possible <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="house-row" id="house-row"></div>
+  <div class="house-panel" id="house-panel" aria-live="polite"></div>
+</section>
+
+<!-- STAR DIVIDER -->
+<div class="star-div" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.55 6.6 15.4 11.45 24 12C15.4 12.55 12.55 17.4 12 24C11.45 17.4 8.6 12.55 0 12C8.6 11.45 11.45 6.6 12 0Z"/></svg><span></span></div>
+<p class="fam-pick">Where I&rsquo;m up to</p>
+
+<!-- FAMILY CARDS = THE TABS -->
+<div class="fc-wrap">
+<div class="fam-cards" id="fam-cards">
+    <div class="fp-item">
+      <button class="fp-card" type="button" data-tab="t-dis" aria-pressed="true" aria-label="Disruptions: I&rsquo;m shaken">
+        <span class="flip-in">
+          <img class="flip-face" src="images/card-dis-gold.webp" width="440" height="613" alt="" decoding="async">
+          <img class="flip-face flip-back" src="images/card-dis-gold-back.webp" width="440" height="613" alt="" loading="lazy" decoding="async">
+        </span>
+      </button>
+      <button class="fp-turn" type="button" aria-label="Turn the Disruptions card over" aria-pressed="false">&#8635;</button>
+    </div>
+    <div class="fp-item">
+      <button class="fp-card" type="button" data-tab="t-thr" aria-pressed="false" aria-label="Thresholds: I&rsquo;m ready">
+        <span class="flip-in">
+          <img class="flip-face" src="images/card-thr-gold.webp" width="440" height="613" alt="" decoding="async">
+          <img class="flip-face flip-back" src="images/card-thr-gold-back.webp" width="440" height="613" alt="" loading="lazy" decoding="async">
+        </span>
+      </button>
+      <button class="fp-turn" type="button" aria-label="Turn the Thresholds card over" aria-pressed="false">&#8635;</button>
+    </div>
+    <div class="fp-item">
+      <button class="fp-card" type="button" data-tab="t-rit" aria-pressed="false" aria-label="Rites: I&rsquo;m changing">
+        <span class="flip-in">
+          <img class="flip-face" src="images/card-rit-gold.webp" width="440" height="613" alt="" decoding="async">
+          <img class="flip-face flip-back" src="images/card-rit-gold-back.webp" width="440" height="613" alt="" loading="lazy" decoding="async">
+        </span>
+      </button>
+      <button class="fp-turn" type="button" aria-label="Turn the Rites card over" aria-pressed="false">&#8635;</button>
+    </div>
+</div>
+<button type="button" class="fc-arrow fc-prev" aria-label="Previous family">&lsaquo;</button><button type="button" class="fc-arrow fc-next" aria-label="Next family">&rsaquo;</button>
+</div>
+
+<div class="fp-names" id="fp-names" aria-hidden="true"><button type="button" tabindex="-1" data-i="0" class="on">Disruptions</button><button type="button" tabindex="-1" data-i="1">Thresholds</button><button type="button" tabindex="-1" data-i="2">Rites</button></div>
+
+<!-- SLIM STICKY BAR (shows once the cards scroll away) -->
+<div class="tabs-wrap" id="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="Online event families">
+    <button class="tab-btn" role="tab" id="t-dis" aria-controls="p-dis" aria-selected="true" type="button">Disruptions</button>
+    <button class="tab-btn" role="tab" id="t-thr" aria-controls="p-thr" aria-selected="false" type="button">Thresholds</button>
+    <button class="tab-btn" role="tab" id="t-rit" aria-controls="p-rit" aria-selected="false" type="button">Rites</button>
+  </div>
+</div>
+
+<!-- DISRUPTIONS PANEL -->
+<div class="panel active" id="p-dis" role="tabpanel" aria-labelledby="t-dis">
+  <div class="fam-intro">
+    <p class="fam-line">Defining life events that shatter reality.</p>
+    <p class="family-meta">8 events &nbsp;&middot;&nbsp; 2 hours &nbsp;&middot;&nbsp; 4&ndash;12 people &nbsp;&middot;&nbsp; Challenge: Disrupting</p>
+    <a class="houses-link" href="/#launch" style="display:inline-block;margin-top:.9rem">Explore Disruptions <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <ul class="event-list">
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">01</span>
+        <div class="event-dot" style="background:#27A793"></div>
+        <div class="event-body">
+          <div class="event-name">Belonging</div>
+          <div class="event-tag">The Loneliness Paradox</div>
+          <div class="event-desc">You can be surrounded by people and still feel alone.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Belonging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">02</span>
+        <div class="event-dot" style="background:#09693B"></div>
+        <div class="event-body">
+          <div class="event-name">Meaning</div>
+          <div class="event-tag">The Success Paradox</div>
+          <div class="event-desc">What carries you can undo you.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Meaning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">03</span>
+        <div class="event-dot" style="background:#BA4195"></div>
+        <div class="event-body">
+          <div class="event-name">Why</div>
+          <div class="event-tag">The Liberation Paradox</div>
+          <div class="event-desc">The new doesn&rsquo;t arrive without disturbing the old.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">04</span>
+        <div class="event-dot" style="background:#7A3F9A"></div>
+        <div class="event-body">
+          <div class="event-name">Purpose</div>
+          <div class="event-tag">The Security Paradox</div>
+          <div class="event-desc">You want growth and you want certainty. Growth asks for uncertainty.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Purpose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">05</span>
+        <div class="event-dot" style="background:#544EAF"></div>
+        <div class="event-body">
+          <div class="event-name">Trust</div>
+          <div class="event-tag">The Control Paradox</div>
+          <div class="event-desc">What you try to control can control you.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">06</span>
+        <div class="event-dot" style="background:#9B3352"></div>
+        <div class="event-body">
+          <div class="event-name">Love</div>
+          <div class="event-tag">The Intimacy Paradox</div>
+          <div class="event-desc">You want closeness, and closeness can hurt, so you keep the distance that also hurts.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Love"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">07</span>
+        <div class="event-dot" style="background:#BF5425"></div>
+        <div class="event-body">
+          <div class="event-name">Vision</div>
+          <div class="event-tag">The Transformation Paradox</div>
+          <div class="event-desc">Transformation happens when you stop trying.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+    <li class="event-row">
+      <div class="event-left">
+        <span class="event-num">08</span>
+        <div class="event-dot" style="background:#B9A069"></div>
+        <div class="event-body">
+          <div class="event-name">Sovereignty</div>
+          <div class="event-tag">The Pleasure Paradox</div>
+          <div class="event-desc">Pleasure pursued can become pleasure lost.</div>
+          
+        </div>
+      </div>
+      <div class="event-right">
+        <span class="event-price">$69</span>
+        <a class="btn-book" href="/#launch" aria-label="Book Sovereignty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- THRESHOLDS PANEL -->
+<div class="panel" id="p-thr" role="tabpanel" aria-labelledby="t-thr">
+  <div class="fam-intro">
+    <p class="fam-line">Collective events for the in&#8209;between times.</p>
+    <p class="family-meta">8 events &nbsp;&middot;&nbsp; 2 hours &nbsp;&middot;&nbsp; 4&ndash;12 people &nbsp;&middot;&nbsp; Challenge: Challenging</p>
+    <a class="houses-link" href="/#launch" style="display:inline-block;margin-top:.9rem">Explore Thresholds <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <ul class="event-list">
+    <li class="event-row"><div class="event-left"><span class="event-num">01</span><div class="event-dot" style="background:#27A793"></div><div class="event-body"><div class="event-name">The Shape of You</div><div class="event-tag">Relationships</div><div class="event-desc">Being liked by everyone is an exhausting way to disappear.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book The Shape of You"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">02</span><div class="event-dot" style="background:#09693B"></div><div class="event-body"><div class="event-name">Close to You</div><div class="event-tag">Ambition</div><div class="event-desc">You got what you wanted. You still check who noticed.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Close to You"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">03</span><div class="event-dot" style="background:#BA4195"></div><div class="event-body"><div class="event-name">It&rsquo;s Time for Liberation</div><div class="event-tag">Creativity</div><div class="event-desc">Somewhere between &lsquo;make something&rsquo; and &lsquo;make something good&rsquo;, you stopped making things.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book It's Time for Liberation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">04</span><div class="event-dot" style="background:#7A3F9A"></div><div class="event-body"><div class="event-name">Price Tag</div><div class="event-tag">Money</div><div class="event-desc">The way money ideas have developed in you may belong to someone else.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Price Tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">05</span><div class="event-dot" style="background:#544EAF"></div><div class="event-body"><div class="event-name">A Matter of Trust</div><div class="event-tag">Identity</div><div class="event-desc">You said &lsquo;leave it with me&rsquo; before anyone even asked.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book A Matter of Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">06</span><div class="event-dot" style="background:#9B3352"></div><div class="event-body"><div class="event-name">Love is in the Care</div><div class="event-tag">Intimacy</div><div class="event-desc">Listening is easy. Opening up feels like a blood sport.</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Love is in the Care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">07</span><div class="event-dot" style="background:#BF5425"></div><div class="event-body"><div class="event-name">Chain Reaction</div><div class="event-tag">Legacy</div><div class="event-desc">You were the first to speak up. &lsquo;Why can&rsquo;t you just let it go?&rsquo;</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Chain Reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">08</span><div class="event-dot" style="background:#B9A069"></div><div class="event-body"><div class="event-name">Sensual Revolution</div><div class="event-tag">Pleasure</div><div class="event-desc">What if being responsible gave you an orgasm?</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Sensual Revolution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+  </ul>
+</div>
+
+<!-- RITES PANEL -->
+<div class="panel" id="p-rit" role="tabpanel" aria-labelledby="t-rit">
+  <div class="fam-intro">
+    <p class="fam-line">The moments that don&rsquo;t come with a ceremony.</p>
+    <p class="family-meta">8 rites &nbsp;&middot;&nbsp; 2 hours &nbsp;&middot;&nbsp; up to 30 people &nbsp;&middot;&nbsp; Challenge: Gentle</p>
+    <a class="houses-link" href="/#launch" style="display:inline-block;margin-top:.9rem">Explore Rites <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <ul class="event-list">
+    <li class="event-row"><div class="event-left"><span class="event-num">01</span><div class="event-dot" style="background:#27A793"></div><div class="event-body"><div class="event-name">Rites of Freedom</div><div class="event-tag">Freedom from separation and loneliness</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Freedom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">02</span><div class="event-dot" style="background:#09693B"></div><div class="event-body"><div class="event-name">Rites of Wisdom</div><div class="event-tag">Wisdom through endings and feeling lost</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Wisdom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">03</span><div class="event-dot" style="background:#BA4195"></div><div class="event-body"><div class="event-name">Rites of Groove</div><div class="event-tag">Groove beyond burnout and exhaustion</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">04</span><div class="event-dot" style="background:#7A3F9A"></div><div class="event-body"><div class="event-name">Rites of Plenty</div><div class="event-tag">Plenty beyond money and care pressures</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Plenty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">05</span><div class="event-dot" style="background:#544EAF"></div><div class="event-body"><div class="event-name">Rites of Wonder</div><div class="event-tag">Wonder through betrayal and anxiety</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Wonder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">06</span><div class="event-dot" style="background:#9B3352"></div><div class="event-body"><div class="event-name">Rites of Truth</div><div class="event-tag">Truth after break-ups and heartbreak</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Truth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">07</span><div class="event-dot" style="background:#BF5425"></div><div class="event-body"><div class="event-name">Rites of Grace</div><div class="event-tag">Grace in grief and loss</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Grace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+    <li class="event-row"><div class="event-left"><span class="event-num">08</span><div class="event-dot" style="background:#B9A069"></div><div class="event-body"><div class="event-name">Rites of Reverence</div><div class="event-tag">I value life beyond shame and guilt</div></div></div><div class="event-right"><span class="event-price">$69</span><a class="btn-book" href="/#launch" aria-label="Book Rites of Reverence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></li>
+  </ul>
+</div>
+
+<!-- WHAT'S POSSIBLE INVITATION (same on every page) -->
+<section class="wp-begin" aria-labelledby="wp-h">
+  <p class="wpb-eyebrow">What&rsquo;s Possible</p>
+  <h2 class="wpb-h" id="wp-h">Where would you like to <span class="g">begin?</span></h2>
+  <p class="ns-sub">Go with your gut.</p>
+  <p class="wpb-body">Wherever you choose to start is where your constellation begins.</p>
+  <div class="wpb-row">
+      <a class="wpb-btn" href="/#launch" aria-label="What&#8217;s weighing on me"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg1)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What&rsquo;s weighing on&nbsp;me</span></a>
+      <a class="wpb-btn" href="/#launch" aria-label="What I&#8217;d love more of"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg2)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What I&rsquo;d love more&nbsp;of</span></a>
+      <a class="wpb-btn" href="/#launch" aria-label="What matters to me"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="wg3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7A4A8C"/><stop offset=".38" stop-color="#35173F"/><stop offset=".82" stop-color="#0a050c"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#35173F"/><circle cx="100" cy="100" r="88" fill="url(#wg3)" stroke="#B9A069" stroke-width="1.6"/></svg><span>What matters to&nbsp;me</span></a>
+  </div>
+  <a class="wpb-all" href="/#launch">Browse all 65: events, tours, 1:1 and collaborations &rarr;</a>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq" id="faqs" aria-label="Frequently asked questions">
+  <div class="faq-inner">
+    <p class="faq-eyebrow">Online events</p>
+    <h2 class="faq-h">Good questions</h2>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa16" type="button">What happens in a live online event?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa16"><div class="faq-answer-inner">A two-hour collective constellation online with 4 to 12 people (usually 8 to 10), in five parts. Opening (15 minutes): a reflection on how the theme shows up in society and how it has shifted over time. Demonstration (5 minutes): the facilitator and two experienced representatives show how to relate within the field. Representing (10 minutes): you choose what you represent, from a list if you&rsquo;re new. The constellation (80 minutes): representatives respond through the body, and the facilitator shows how each response affects the others. Closing (10 minutes): everyone releases their role and returns to themselves, in quiet reflection rather than discussion.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa17" type="button">Do I need my camera on, or do I have to speak?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa17"><div class="faq-answer-inner">Camera on to take part. Camera off is welcome too: in a constellation, what wants to stay hidden has a place. Representatives speak, and respond through movement, so being seen is part of taking part. In Rites your camera is optional and no one has to speak. Photography: none.</div></div>
+    </div>
+
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa19" type="button">What are Rites?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa19"><div class="faq-answer-inner">Rites are guided online events for the moments that don&rsquo;t come with a ceremony, such as grief, a break-up, burnout or shame. Each runs for 2 hours with up to 30 people, held by NAVA with visualisation and image-based movement. There is no interaction with other people: you work through your own material privately, no one represents or has to speak, and your camera is optional. Have a candle, paper and an object that stands for what you&rsquo;re marking.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa24" type="button">What if I can&rsquo;t make it?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa24"><div class="faq-answer-inner">Full refund 7+ days before. Move to another event up to 24 hours before, if there&rsquo;s space. Under 24 hours, or no-show: if you can&rsquo;t come, you will still be in the field and your absence is held gently. No transfers. If NAVA cancels: full refund or move. Minimum 4 people. Refunds processed within 5 business days. <a href="#" class="faq-link">Booking &amp; Cancellation</a></div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa30" type="button">Which events suit my experience level?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa30"><div class="faq-answer-inner">Online events (Disruptions, Thresholds and Rites) are open to all levels. In person at Dancing Zen, Reckonings are for beginners, Catalysts are for experienced constellators, and Anchors are experiential.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa22" type="button">How does the 5 stack work?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa22"><div class="faq-answer-inner">30% off any 5 online or Dancing Zen events. With a 5 stack: 20% off a Private 1:1 with NAVA. Prices in USD, GST included.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="fa23" type="button">Do online constellations work as well as in person?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer" id="fa23"><div class="faq-answer-inner">Many facilitators and participants find they do, though the experience is different. Online, representatives respond from their own homes, and the facilitator shows how each response affects the others; there&rsquo;s very little research comparing the two. Some people find it easier to take part from their own space. Our online collective events run for two hours with 4 to 12 people.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">NAVA</span>
+    <span>Melano International Pty. Ltd. &copy; 2026</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/photography-and-media", "/privacy", "/website-terms"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
+</body>
+</html>
