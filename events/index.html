@@ -216,8 +216,8 @@ header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
 .bc-inner{display:grid}.bc-inner>.bc-face{position:relative;inset:auto;grid-area:1/1}.bento-grid{align-items:stretch}.bc-wrap{display:flex}.bc-wrap>.bc-inner{flex:1}
 @media(min-width:901px) and (max-width:1180px){.bento-grid{grid-template-columns:repeat(10,minmax(0,1fr))}.bento-grid .bc-wrap{grid-column:span 3}.bento-grid.online .bc-wrap:nth-child(1),.bento-grid.inperson .bc-wrap:nth-child(3),.bento-grid.tour .bc-wrap:nth-child(3){grid-column:span 4}}
 @media(min-width:541px) and (max-width:900px){.bento-grid.online .bc-wrap:nth-child(1) .bc-img,.bento-grid.inperson .bc-wrap:nth-child(3) .bc-img,.bento-grid.tour .bc-wrap:nth-child(3) .bc-img{height:clamp(340px,60vw,480px)!important;min-height:0!important}.bento-grid.online .bc-wrap:nth-child(1) .bc-inner,.bento-grid.inperson .bc-wrap:nth-child(3) .bc-inner,.bento-grid.tour .bc-wrap:nth-child(3) .bc-inner{min-height:0}.bento-grid.online .bc-wrap:nth-child(1) .bc-back,.bento-grid.inperson .bc-wrap:nth-child(3) .bc-back,.bento-grid.tour .bc-wrap:nth-child(3) .bc-back{min-height:0!important}}
-/* Gold frame on card edges (Nava chose B, 14 Dec) and gold dividers between event sections */
-.bento-section+.bento-section{border-top:1px solid #B9A069}
+/* Gold frame on card edges (Nava chose B, 14 Dec) and gold D2 NAVA icon dividers between event sections (design system) */
+.nvdiv+.bento-section,.bento-section+.bento-section{border-top:0!important}.nvdiv{max-width:1200px;margin:0 auto;padding:0 var(--pad,32px);display:flex;align-items:center;gap:20px;color:#B9A069}.nvdiv i{flex:1;height:1px;background:#B9A069}.nvdiv .m{width:48px;height:48px;flex:none}@media(max-width:600px){.nvdiv .m{width:36px;height:36px}}
 .bc-front,.bc-front:hover,.bc-wrap:hover .bc-front,.bc-back{border:2px solid #B9A069!important}
 </style></head>
 <body>
@@ -401,6 +401,7 @@ header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
 </section>
 
 <!-- ── AT DANCING ZEN ── -->
+<div class="nvdiv" aria-hidden="true"><i></i><svg viewBox="-12 -12 449 446" class="m"><path d="M9.03,412.12 V9.83 L193.37,191.95" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M231.89,230 L416.23,412.12 V9.83" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><circle cx="9.03" cy="412.12" r="9.03" fill="currentColor"/><circle cx="416.23" cy="9.83" r="9.03" fill="currentColor"/></svg><i></i></div>
 <section class="bento-section" id="dancing-zen">
   <div class="bento-hdr">
     <div>
@@ -499,6 +500,7 @@ header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
 </section>
 
 <!-- ── ON TOUR ── -->
+<div class="nvdiv" aria-hidden="true"><i></i><svg viewBox="-12 -12 449 446" class="m"><path d="M9.03,412.12 V9.83 L193.37,191.95" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M231.89,230 L416.23,412.12 V9.83" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><circle cx="9.03" cy="412.12" r="9.03" fill="currentColor"/><circle cx="416.23" cy="9.83" r="9.03" fill="currentColor"/></svg><i></i></div>
 <section class="bento-section" id="tour">
   <div class="bento-hdr">
     <div>
