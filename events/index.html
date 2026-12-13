@@ -111,6 +111,12 @@ header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
 .bento-grid.inperson .bc-wrap:nth-child(3) .bc-inner,
 .bento-grid.tour .bc-wrap:nth-child(3) .bc-inner{min-height:460px}
 .bc-wrap.flipped .bc-inner{transform:rotateY(180deg)}
+/* both faces share one grid cell, so the card grows to fit the longer side and the back never gets cut off */
+.bc-inner{display:grid}
+.bc-inner>.bc-face{position:relative;inset:auto;grid-area:1/1}
+.bento-grid{align-items:stretch}
+.bc-wrap{display:flex}
+.bc-wrap>.bc-inner{flex:1}
 /* taps go to the visible face only (iOS Safari hit-tests the hidden face) */
 .bc-face.back{pointer-events:none}
 .bc-wrap.flipped .bc-face.back{pointer-events:auto}
