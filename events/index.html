@@ -111,6 +111,11 @@ header.nv-head .nv-toggle svg{display:block;width:24px;height:24px}
 .bento-grid.inperson .bc-wrap:nth-child(3) .bc-inner,
 .bento-grid.tour .bc-wrap:nth-child(3) .bc-inner{min-height:460px}
 .bc-wrap.flipped .bc-inner{transform:rotateY(180deg)}
+/* taps go to the visible face only (iOS Safari hit-tests the hidden face) */
+.bc-face.back{pointer-events:none}
+.bc-wrap.flipped .bc-face.back{pointer-events:auto}
+.bc-wrap.flipped .bc-face.front{pointer-events:none}
+.bc-cta a{position:relative;z-index:2}
 .bc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden}
 .bc-face.back{transform:rotateY(180deg)}
 
@@ -549,7 +554,7 @@ document.querySelectorAll('.bc-wrap').forEach(c=>{
   });
 });
 </script>
-<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/photography-and-media", "/privacy", "/website-terms"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
+<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/events/online/disruptions", "/events/online/rites", "/events/online/thresholds", "/photography-and-media", "/privacy", "/website-terms"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
 </body>
 </html>
 
