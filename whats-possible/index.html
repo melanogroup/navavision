@@ -41,7 +41,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAVA WEBSITE What&#39;s Possible</title>
-<meta name="claude:search" content="Website mock-up of the NAVA What's Possible page, an event finder. Visitors pick one of three starting points, choose a theme, then filter matching events, experiences and collaborations. Black page with full-width purple, white and gold colour blocks.">
+<meta name="claude:search" content="Website mock-up of the NAVA What's Possible page, an event finder. Visitors pick one of three starting points, choose a theme, then filter matching events, experiences and collaborations. Black page with full-width purple, white and gold colour blocks, a large theme heading on the results and grey filter pills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -268,13 +268,13 @@ nav.main a.quiet{color:#bdbdbd}
 .entry .k{color:var(--gold)}
 .entry:hover,.entry:focus-visible{background:#0d0b07;border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .entry:hover .q,.entry:focus-visible .q{color:#fff}.entry:hover .k,.entry:focus-visible .k{color:var(--gold)}
-.browse{color:var(--gold);border-bottom-color:var(--gold)}
+.browse{color:#B59EB9;border-bottom-color:#B59EB9}
 footer{background:#000;border-top:1px solid rgba(185,160,105,.45)}
 footer .logo svg{fill:var(--gold)}
 
 /* ===== v11: colour blocks, edge to edge (purple, white, gold on black) ===== */
 html,body{overflow-x:clip}
-.entries{margin:clamp(2rem,4vw,3rem) calc(50% - 50vw) 0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.entries{margin:clamp(2rem,4vw,3rem) 0 0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;overflow:hidden}
 .entry{border:0;border-radius:0;box-shadow:none;min-height:clamp(260px,32vw,420px);padding:clamp(1.5rem,3vw,2.75rem);justify-content:flex-end;gap:1rem;transition:background .25s}
 .entry:hover,.entry:focus-visible{transform:none;box-shadow:none}
 .entry:focus-visible{outline:2px solid currentColor;outline-offset:-10px}
@@ -291,6 +291,30 @@ html,body{overflow-x:clip}
 .entry:nth-child(3) .q,.entry:nth-child(3) .k{color:#000}
 .entry:nth-child(3):hover .q,.entry:nth-child(3):focus-visible .q{color:var(--purple)}
 @media(max-width:760px){.entries{grid-template-columns:1fr}.entry{min-height:200px}}
+
+/* ===== v12: results header + filters (design system links: no gold text) ===== */
+.rh{padding-bottom:1.6rem;border-bottom:1px solid #2A2A2A}
+.rh-back{background:none;border:0;padding:0;min-height:44px;font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#E9E6EA}
+.rh-back .ar{color:var(--gold)}
+.rh .eyebrow{margin:1.2rem 0 .4rem}
+.rh-t{font-size:clamp(3rem,7vw,5.5rem);line-height:.9;color:#fff;letter-spacing:.01em}
+.rh-ln{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.4rem);color:#E9E6EA;margin:.6rem 0 0}
+.rh-ln:empty{display:none}
+.rh-ch{background:none;border:0;padding:0;margin-top:1rem;font-size:.92rem;font-weight:300;color:#B59EB9;text-decoration:underline;text-decoration-color:#76597C;text-decoration-thickness:1px;text-underline-offset:4px}
+.rh-ch:hover{text-decoration-color:#B59EB9}
+.frow .fl{font-family:var(--body);font-weight:500;font-size:.7rem;letter-spacing:.14em;color:#8F8893}
+.fp{border:1px solid #5E5963;color:#E9E6EA}
+.fp:hover{border-color:#E9E6EA}
+.fp[aria-pressed="true"]{background:#E9E6EA;color:#000;border-color:#E9E6EA}
+.meta{color:#C9C4CC}
+.meta button{color:#E9E6EA;border-bottom:0;text-decoration:underline;text-decoration-color:#5E5963;text-underline-offset:4px;text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:300;padding:0}
+
+/* ===== D6 foil seam marker (design system Divider): shiny disc with the NAVA N on the banner seam ===== */
+.hero{border-bottom:1px solid var(--gold)}
+.seam-n{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:5;width:112px;height:112px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#8A7246 0%,#E8D6A0 30%,#B9A069 52%,#F3E6C2 70%,#8A7246 100%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.seam-n svg{width:46%;height:auto;color:#000;display:block}
+#s1{padding-top:clamp(4.5rem,8vw,6rem)}
+@media(max-width:700px){.seam-n{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -358,7 +382,7 @@ html,body{overflow-x:clip}
 </div>
 <!-- NVM HEADER END -->
 
-<section class="hero" id="hero" aria-label="What's Possible?"><h2>Dream<br>louder</h2></section>
+<section class="hero" id="hero" aria-label="What's Possible?"><h2>Dream<br>louder</h2><span class="seam-n" aria-hidden="true"><svg viewBox="-12 -12 449 446"><path d="M9.03,412.12 V9.83 L193.37,191.95" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M231.89,230 L416.23,412.12 V9.83" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><circle cx="9.03" cy="412.12" r="9.03" fill="currentColor"/><circle cx="416.23" cy="9.83" r="9.03" fill="currentColor"/></svg></span></section>
 <main>
   <div class="note">Page banner: 11_banner_find-an-event_bw.png from Drive, with the words DREAM LOUDER. It shows on the first screen only. Brief §3: main navigation unchanged. What's Possible? is the gold pill at the far right. On phones the four links fold into Menu and the pill stays visible.</div>
 
@@ -389,10 +413,12 @@ html,body{overflow-x:clip}
   <!-- RESULTS -->
   <section class="screen" id="s3" aria-labelledby="s3h">
     <h1 class="sr" id="s3h" tabindex="-1">Matching offerings</h1>
-    <div class="rel">
-      <span class="label" id="relLabel">Personal relevance</span>
-      <span class="val" id="relVal"></span>
-      <button type="button" id="changeRel">Change personal relevance</button>
+    <div class="rh">
+      <button type="button" class="rh-back" id="rhBack"><span class="ar" aria-hidden="true">&larr;</span> <span id="rhBackT"></span></button>
+      <p class="eyebrow" id="relLabel">Your theme</p>
+      <h2 class="rh-t" id="relVal"></h2>
+      <p class="rh-ln" id="rhLine"></p>
+      <button type="button" class="rh-ch" id="changeRel">Choose a different theme</button>
     </div>
 
     <div class="filters" role="group" aria-label="Practical filters">
@@ -525,6 +551,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.g
 document.querySelectorAll('.entry').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;renderThemes();show('s2')});
 $('browseAll').onclick=()=>{S.browse=true;S.row=null;clearFilters();renderResults();show('s3')};
 $('changeRel').onclick=()=>{S.browse=false;show(S.cat?'s2':'s1')};
+$('rhBack').onclick=()=>{S.browse=false;show(S.cat?'s2':'s1')};
 $('clearF').onclick=()=>{clearFilters();renderResults()};
 
 function reset(){S.cat=null;S.row=null;S.browse=false;clearFilters()}
@@ -559,15 +586,17 @@ function pill(label,on,fn,small){const b=document.createElement('button');b.type
 function toggle(arr,v){const i=arr.indexOf(v);i>-1?arr.splice(i,1):arr.push(v)}
 
 function renderResults(){
-  $('relLabel').textContent=S.browse?'Showing':'Personal relevance';
+  $('relLabel').textContent=S.browse?'Showing':'Your theme';
   $('relVal').textContent=S.browse?'All offerings':THEMES[S.cat][S.row-1];
-  $('changeRel').textContent=S.browse?'Choose a starting point instead':'Change personal relevance';
+  $('rhLine').textContent=S.browse?'':LINES[S.cat][S.row-1];
+  $('rhBackT').textContent=S.browse||!S.cat?'Where would you like to begin?':CATS[S.cat];
+  $('changeRel').textContent=S.browse?'Choose a starting point instead':'Choose a different theme';
 
   const base=DATA.filter(inTheme);
   // type pills
   const fT=$('fType');fT.querySelectorAll('.fp').forEach(n=>n.remove());
-  [['event','Events','Group events'],['collaboration','In Common','Collaborations'],['experience','Visioning','One-to-one experiences']].forEach(([v,l,d])=>
-    fT.appendChild(pill(l,S.types.includes(v),()=>{toggle(S.types,v);if(S.types.length&&!S.types.includes('event')){S.att=[];S.cities=[]}renderResults()},d)));
+  [['event','Events'],['experience','1:1'],['collaboration','Collaborations']].forEach(([v,l])=>
+    fT.appendChild(pill(l,S.types.includes(v),()=>{toggle(S.types,v);if(S.types.length&&!S.types.includes('event')){S.att=[];S.cities=[]}renderResults()})));
   // attendance
   const evOn=!S.types.length||S.types.includes('event');
   const fA=$('fAtt');fA.hidden=!evOn;fA.querySelectorAll('.fp').forEach(n=>n.remove());
@@ -643,4 +672,5 @@ function card(o){
 </body>
 </html>
 
-<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/events/online/disruptions", "/events/online/rites", "/events/online/thresholds", "/photography-and-media", "/privacy", "/website-terms", "/whats-possible", "/find-an-event"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script></body></html>
+<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/events/online/disruptions", "/events/online/rites", "/events/online/thresholds", "/photography-and-media", "/privacy", "/website-terms", "/whats-possible", "/find-an-event"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
+</body></html>
