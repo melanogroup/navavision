@@ -1,0 +1,56 @@
+/* NAVA Quick Book · light build 15 Dec 2026 */
+:root{--black:#000;--off:#FAF8F4;--purple:#35173F;--purple-pressed:#76597C;--gold:#B9A069;--subtle:#B59EB9;--tint:#F3F0F4;--tint-line:#DDD1DE;--hc:#27A793;--font-display:'Barlow Condensed','Arial Narrow',sans-serif;--font-text:'Montserrat',Helvetica,Arial,sans-serif;--font-quote:'Playfair Display',Georgia,serif;--pad:clamp(1rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:#000;color:var(--off);font-family:var(--font-text);font-weight:300;font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.875rem,1.2vw,1rem);line-height:1.2;color:var(--gold)}
+
+/* Theme header */
+.qh{background:#000;padding:clamp(2.5rem,5vw,4rem) 0 clamp(1.5rem,3vw,2.5rem);box-shadow:inset 0 4px 0 var(--hc)}
+.qh-g{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.2rem)}
+.qh-s{flex:none;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;background:var(--hc);padding:clamp(13px,1.6vw,18px);color:#fff}
+.qh-s.rev{background:#000;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.qh-s svg{width:100%;height:100%;overflow:visible}
+.qh h1{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:clamp(3rem,7vw,6rem);line-height:.9;color:#fff;margin-top:.3rem}
+.qh .ln{font-family:var(--font-quote);font-style:italic;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.35;color:#F8F5F0;margin-top:.8rem;max-width:40ch}
+.qh .ct{margin-top:.9rem;font-size:.95rem;color:#cfc6b4}
+
+/* Groups */
+.grp{padding:clamp(2rem,4vw,3rem) 0 0}
+.grp:last-of-type{padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(185,160,105,.3);padding-bottom:.7rem}
+.grp-h h2{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;color:#fff}
+.grp-h small{font-size:.85rem;color:#bdb5a6;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1.2rem,2.4vw,1.8rem)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* Event card */
+.ev{display:flex;flex-direction:column;background:var(--off);color:#000;border-radius:12px;overflow:hidden}
+.ev-i{display:block;position:relative;aspect-ratio:1;background:#111;overflow:hidden}
+.ev-i .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1a1a1a;border:1px dashed var(--gold);border-radius:12px 12px 0 0;color:#bdb5a6;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.ev-i img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-i.card{background:#000;display:flex;align-items:center;justify-content:center;padding:8%}
+.ev-i.card img{width:auto;height:100%;object-fit:contain;border-radius:8px}
+.ev-b{display:flex;flex-direction:column;gap:.35rem;padding:1.2rem 1.25rem 1.35rem;flex:1}
+.ev .k{font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--purple-pressed)}
+.ev h3{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:clamp(1.6rem,2.2vw,2rem);line-height:.95;color:var(--purple)}
+.ev .ln{font-size:.95rem;line-height:1.45;color:#3d3d3d}
+.ev .pl{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+.ev .pl span{display:inline-flex;align-items:center;min-height:26px;padding:0 .8rem;border-radius:999px;border:1px solid var(--purple);color:var(--purple);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.ev .mt{font-size:.85rem;color:var(--purple-pressed);margin-top:.2rem}
+.ev-f{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.9rem}
+.ev .pr{font-weight:500;color:var(--purple)}
+.bk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.6rem;border-radius:999px;background:var(--purple);color:var(--off);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+.bk:hover{background:#3F1B4A}
+.ev h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* House panel: symbol in its colour, the House, a small link */
+.hp{display:flex;align-items:center;gap:clamp(1rem,2.5vw,1.6rem);background:#000;border:2px solid var(--gold);border-radius:12px;padding:clamp(1rem,2.4vw,1.5rem) clamp(1.1rem,3vw,2rem)}
+.hp-s{flex:none;width:clamp(44px,5vw,56px);aspect-ratio:1}.hp-s svg{width:100%;height:100%;overflow:visible}
+.hp-t{flex:1;font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1;color:#fff}
+.hp-k{flex:none;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--gold)}
+.hp:hover .hp-k{text-decoration:underline;text-underline-offset:4px}
+.none{margin-top:1.2rem;color:#bdb5a6;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

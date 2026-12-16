@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAVA Book Events</title>
+<meta name="claude:search" content="A booking page for NAVA events. Visitors scroll one list of events grouped by date (pinned date headings, one line per event, month strip to jump), filter by mode (Online, Dancing Zen, 1:1, Tours) and House, add online and in-person constellation events to a basket and see the total, including the 30% 5 stack. White, plum and gold, like a box office calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, light, few words. IDEA: a wall planner marked with the eight House symbols.
+   PICTURE: one dated list. COLOUR: white ground, NAVA purple ink, NAVA gold, House colours only for House symbols. TYPE: Barlow Condensed + Montserrat. LAYOUT: dated list left, sticky basket right. */
+:root{color-scheme:light;--bg:#fff;--ink:#35173F;--mute:#76597C;--line:#EEE8EF;--tint:#F3F0F4;--gold:#B9A069;
+--fd:'Barlow Condensed','Arial Narrow',sans-serif;--ft:'Montserrat',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--ft);overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.h{font-family:var(--fd);font-weight:600;text-transform:uppercase;line-height:1;margin:0}
+.hs{width:32px;height:32px;flex:none;display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><!-- NVM HEAD START v1 -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style id="nvm-style">
+#nvm-hdr,#nvm-ftr{--gold:#B9A069;--pad:clamp(1.25rem,5vw,5rem);background:#000;color:#fff;font-family:'Montserrat',Helvetica,Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;text-align:left;letter-spacing:normal;text-transform:none;position:relative;z-index:9000;margin:0;padding:0;border:0;box-shadow:none;width:auto;max-width:none;float:none}
+#nvm-hdr *,#nvm-ftr *{box-sizing:border-box;margin:0;padding:0;border:0;background:none;box-shadow:none;text-shadow:none;max-width:none;float:none;min-height:0}
+#nvm-hdr a,#nvm-ftr a{color:inherit;text-decoration:none;cursor:pointer}
+#nvm-hdr ul,#nvm-ftr ul{list-style:none}
+#nvm-hdr .nvm-wrap,#nvm-ftr .nvm-wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+#nvm-hdr .nvm-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.3rem;padding-bottom:1.3rem;flex-wrap:wrap}
+#nvm-hdr .nvm-logo{display:flex;flex-direction:column;gap:.45rem}
+#nvm-hdr .nvm-logo img{height:28px;width:auto;display:block}
+#nvm-hdr .nvm-menu{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem}
+#nvm-hdr .nvm-menu a{color:#fff}
+#nvm-hdr .nvm-menu .nvm-quiet{color:#bdbdbd;font-weight:400}
+#nvm-hdr .nvm-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-family:'Montserrat',Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:box-shadow .2s,background-color .2s,color .2s,transform .1s}
+#nvm-hdr .nvm-btn-sm{font-size:.85rem;padding:.7rem 1.7rem;min-height:44px}
+#nvm-hdr .nvm-menu .nvm-btn-gold{background:var(--gold);color:#000}
+#nvm-hdr .nvm-btn-gold:hover{box-shadow:inset 0 0 0 2px #000}
+#nvm-hdr .nvm-btn:active{transform:translateY(1px)}
+#nvm-hdr .nvm-nav-toggle{display:none;cursor:pointer;padding:.5rem;color:#fff;line-height:1}
+#nvm-hdr .nvm-nav-toggle svg{display:block;width:24px;height:24px}
+@media(max-width:768px){#nvm-hdr .nvm-nav-toggle{display:flex;align-items:center}#nvm-hdr .nvm-nav{position:relative;flex-wrap:nowrap}#nvm-hdr .nvm-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#000;border-top:1px solid rgba(185,160,105,.3);flex-direction:column;align-items:flex-start;padding:1.25rem var(--pad);gap:.9rem;z-index:100}#nvm-hdr .nvm-menu.nvm-is-open{display:flex}}
+@media(max-width:600px){#nvm-hdr .nvm-btn{white-space:normal;text-align:center}}
+#nvm-ftr{border-top:1px solid var(--gold);padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
+#nvm-ftr .nvm-ft-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+#nvm-ftr .nvm-ft-logo{height:26px;width:auto;display:block;margin-bottom:1.4rem}
+#nvm-ftr .nvm-ft-about p{font-size:.95rem;line-height:1.6;color:#d8d8d8;max-width:44ch;margin:0}
+#nvm-ftr .nvm-ft-follow{margin-top:1.8rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+#nvm-ftr .nvm-ft-follow span{font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;flex-basis:100%;margin-bottom:.2rem}
+#nvm-ftr .nvm-fs{display:inline-flex;width:22px;height:22px;color:#fff}
+#nvm-ftr .nvm-fs svg{width:100%;height:100%}
+#nvm-ftr .nvm-fs:hover{color:var(--gold)}
+#nvm-ftr .nvm-ft-links{display:grid;grid-template-columns:max-content max-content;gap:1.5rem 3.5rem;margin-top:2.4rem}
+#nvm-ftr .nvm-ft-links ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.95rem}
+#nvm-ftr .nvm-ft-links li{list-style:none}
+#nvm-ftr .nvm-ft-links a{white-space:nowrap;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem;color:#fff}
+#nvm-ftr .nvm-ft-links a:hover{color:var(--gold)}
+#nvm-ftr .nvm-ft-brands{display:flex;flex-direction:column;gap:1.1rem;justify-self:end}
+#nvm-ftr .nvm-fb{display:flex;align-items:center;gap:1rem;color:#fff}
+#nvm-ftr .nvm-fb img{width:52px;height:52px;border-radius:50%;flex:none;display:block}
+#nvm-ftr .nvm-fb b{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
+#nvm-ftr .nvm-fb small{display:block;color:#a9a9a9;font-size:.8rem;margin-top:.15rem}
+#nvm-ftr .nvm-fb:hover b{color:var(--gold)}
+#nvm-ftr .nvm-ft-ack{border-top:1px solid #222;margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.8rem}
+#nvm-ftr .nvm-ft-k{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-size:.95rem;margin:0 0 .6rem}
+#nvm-ftr .nvm-ft-ack p:last-child{font-size:.85rem;line-height:1.55;color:#cfcfcf;max-width:70ch;margin:0}
+#nvm-ftr .nvm-ft-bottom{display:flex;flex-wrap:wrap;gap:.6rem 2rem;border-top:1px solid #222;margin-top:1.8rem;padding-top:1.4rem}
+#nvm-ftr .nvm-ft-bottom a{font-size:.78rem;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd}
+#nvm-ftr .nvm-ft-bottom a:hover{color:var(--gold)}
+@media(max-width:860px){#nvm-ftr .nvm-ft-grid{grid-template-columns:1fr}#nvm-ftr .nvm-ft-brands{justify-self:start}}
+@media(max-width:480px){#nvm-ftr .nvm-ft-links{column-gap:1.6rem}#nvm-ftr .nvm-ft-links a{font-size:.78rem}}
+</style>
+<!-- NVM HEAD END -->
+<!-- NVM HEADER START v2 -->
+<div id="nvm-hdr" role="banner" class="nvm-site">
+  <div role="navigation" class="nvm-wrap nvm-nav">
+    <button class="nvm-nav-toggle" id="nvm-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <a class="nvm-logo" href="/" aria-label="NAVA Vision home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNy42MyAtMzcuNjMgMTk1Ni41NSA0OTcuMTkiIHdpZHRoPSIxOTU3IiBoZWlnaHQ9IjQ5NyI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE4LjA1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkuMDMsNDEyLjEyIFY5LjgzIEwxOTMuMzcsMTkxLjk1Ij48L3BhdGg+PHBhdGggZD0iTTIzMS44OSwyMzAuMDAgTDQxNi4yMyw0MTIuMTIgVjkuODMiPjwvcGF0aD48L2c+PGNpcmNsZSBjeD0iOS4wMyIgY3k9IjQxMi4xMiIgcj0iOS4wMyIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNDE2LjIzIiBjeT0iOS44MyIgcj0iOS4wMyIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGcgZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIyLjYwIC0zLjAwKSI+PHBhdGggZD0iTTkyNy40OCw0Ljc1NGMtMy41My0yLjU3NC04LjQ4OS0yLjI5OC0xMS42NzQsMC44OUw1MTEuOTExLDQwOS41MzhjLTMuNTI1LDMuNTI1LTMuNTI1LDkuMjQsMCwxMi43NjUgYzMuNTI1LDMuNTIzLDkuMjQsMy41MjMsMTIuNzYzLDBsMTk1LjM0NC0xOTUuMzQ0bDE5NS4zMzksMTk1LjM0NGMyLjk4NiwyLjk4NCw3LjUyNywzLjQxMiwxMC45OTMsMS4zNDEgYzMuNTktMS4xOTEsNi4xOTctNC41MzYsNi4xOTctOC41MjhWMTIuODI5QzkzMi41NDcsOS4yNzIsOTMwLjQ3MSw2LjIyNCw5MjcuNDgsNC43NTQgTTkxNC40OTYsMzIuNDgxdjM2My40MzFMNzMyLjc4LDIxNC4xOTcgTDkxNC40OTYsMzIuNDgxeiI+PC9wYXRoPjxwYXRoIGQ9Ik0xNDE1LjkwNCw1LjY0NGMtMy41MjUtMy41MjUtOS4yNC0zLjUyNS0xMi43NjUsMGwtMzkwLjQ2MSwzOTAuNDYyVjEyLjgyOGMwLTQuOTg1LTQuMDQxLTkuMDI2LTkuMDI2LTkuMDI2IGMtNC45ODUsMC05LjAyNiw0LjA0MS05LjAyNiw5LjAyNnY0MDIuMjg4YzAsNC4xNjUsMi44MzQsNy42MzMsNi42NjksOC42NzVjMy40MywxLjg4OCw3LjgwOSwxLjQxOCwxMC43MTUtMS40ODhsNDAzLjg5NC00MDMuODk0IEMxNDE5LjQyOSwxNC44ODQsMTQxOS40MjksOS4xNjksMTQxNS45MDQsNS42NDQiPjwvcGF0aD48cGF0aCBkPSJNMTkwMS4yNjQsNDA5LjUzOUwxNDk3LjM2OSw1LjY0NWMtMy4xODUtMy4xODctOC4xNDQtMy40NjMtMTEuNjc0LTAuODkgYy0yLjk5MSwxLjQ3LTUuMDY3LDQuNTE4LTUuMDY3LDguMDc0djQwMi4yODhjMCwzLjk4OSwyLjYwNyw3LjMzNyw2LjE5Nyw4LjUyOGMzLjQ2NiwyLjA3MSw4LjAwNywxLjY0MywxMC45OTMtMS4zNDQgbDE5NS4zMzktMTk1LjM0MmwxOTUuMzQ0LDE5NS4zNDJjMy41MjMsMy41MjUsOS4yMzcsMy41MjUsMTIuNzYzLDBDMTkwNC43ODksNDE4Ljc3OSwxOTA0Ljc4OSw0MTMuMDYyLDE5MDEuMjY0LDQwOS41MzkgTTE0OTguNjc5LDM5NS45MTNWMzIuNDgybDE4MS43MTUsMTgxLjcxNUwxNDk4LjY3OSwzOTUuOTEzeiI+PC9wYXRoPjwvZz48L3N2Zz4=" alt="NAVA" style="height:28px;width:auto"></a><div class="nvm-menu"><a href="/events">Events</a><a href="/work-with-me">Work With Me</a><a href="/mirrorballing">Mirrorballing™</a><a href="/about-nava">About NAVA</a><a class="nvm-quiet" href="/my-events">My Events</a><a class="nvm-btn nvm-btn-gold nvm-btn-sm" href="/whats-possible">What's Possible</a></div>
+  </div>
+</div>
+<!-- NVM HEADER END -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-N" viewBox="0 0 2043.3 2043.3"><circle cx="1021.66" cy="1021.66" r="1000" fill="none" stroke="currentColor" stroke-width="43.32"/><g fill="none" stroke="currentColor" stroke-width="42.08" stroke-linejoin="round"><path d="M546.98,1490.62 V552.70 L976.75,977.30"/><path d="M1066.57,1066.02 L1496.34,1490.62 V552.70"/></g><circle cx="546.98" cy="1490.62" r="21.04" fill="currentColor"/><circle cx="1496.34" cy="552.70" r="21.04" fill="currentColor"/></symbol><symbol id="ic-DZ" viewBox="-153 -153 306 306"><circle cx="0" cy="0" r="150" fill="none" stroke="currentColor" stroke-width="4"/><g fill="none" stroke="currentColor" stroke-width="9.8" stroke-linecap="round" stroke-miterlimit="10"><path d="M31.5 31.2 L31.5 -83.5 L-31 -83.5 A80 63.5 0 0 0 -55 40.6"/><path d="M-31.5 -31.2 L-31.5 83.5 L31 83.5 A80 63.5 0 0 0 55 -40.6"/><path d="M-31.5 -31.2 L31.5 31.2 M31.5 -31.2 L-31.5 31.2"/></g><g fill="#BA9F68"><path d="M-14.3 -6 L-12.9 -1.4 L-8.3 0 L-12.9 1.4 L-14.3 6 L-15.7 1.4 L-20.3 0 L-15.7 -1.4 Z"/><path d="M14.3 -6 L15.7 -1.4 L20.3 0 L15.7 1.4 L14.3 6 L12.9 1.4 L8.3 0 L12.9 -1.4 Z"/></g></symbol><symbol id="h-Belonging" viewBox="-6.59 -11.17 73.17 73.17"><path fill="none" stroke="currentColor" stroke-width="2.12" d="m7.29,47.51s.1,0,.15,0c12.11,0,21.930-9.89,21.93-22.09S19.55,3.33,7.44,3.33c-.05,0-.1,0-.15,0v.28s.1,0,.15,0c11.96,0,21.65,9.76,21.65,21.81s-9.69,21.81-21.65,21.81c-.05,0-.1,0-.15,0v.28Z"/><path fill="none" stroke="currentColor" stroke-width="2.12" d="m52.08,47.51s-.1,0-.15,0c-12.11,0-21.93-9.89-21.93-22.09S39.82,3.33,51.93,3.33c.05,0,.1,0,.15,0v.28s-.1,0-.15,0c-11.96,0-21.65,9.76-21.65,21.81s9.69,21.81,21.65,21.81c.05,0,.1,0,.15,0v.28Z"/><path class="af" fill="currentColor" d="m60,3.65c0-2.01-1.63-3.65-3.65-3.65s-3.640,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m60,47.2c0-2.01-1.63-3.65-3.65-3.65s-3.64,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m7.29,3.65c0-2.01-1.63-3.65-3.65-3.65S0,1.63,0,3.65s1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m7.29,47.2c0-2.01-1.63-3.65-3.65-3.65s-3.64,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/></symbol><symbol id="h-Meaning" viewBox="-8.01 -8.01 89.02 89.02"><path class="af as" fill="currentColor" stroke="currentColor" stroke-width="2.58" d="m36.5,46.99c5.79,0,10.49-4.7,10.49-10.49s-4.7-10.49-10.49-10.49-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="2.58" d="m36.5,22.48c5.79,0,10.49-4.7,10.49-10.49S42.29,1.5,36.5,1.5s-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="2.58" d="m36.5,71.5c5.79,0,10.49-4.7,10.49-10.49s-4.7-10.49-10.49-10.49-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="2.58" d="m22.48,36.5c0-5.790-4.7-10.49-10.49-10.49S1.5,30.71,1.5,36.5s4.7,10.49,10.49,10.49,10.49-4.7,10.49-10.49Z"/><path fill="none" stroke="currentColor" stroke-width="2.58" d="m71.5,36.5c0-5.79-4.7-10.49-10.49-10.49s-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49,10.49-4.7,10.49-10.49Z"/></symbol><symbol id="h-Why" viewBox="-8.10 -13.48 89.96 89.96"><polyline fill="none" stroke="currentColor" stroke-width="2.61" points="3.65 20.41 24.41 40.96 3.65 61.5 70.23 61.5"/><polyline fill="none" stroke="currentColor" stroke-width="2.61" points="70.12 20.41 49.36 40.96 70.12 61.5 3.53 61.5"/><path class="af as" fill="currentColor" stroke="currentColor" stroke-width="2.61" d="m51.48,16.39c0-8.22-6.67-14.89-14.89-14.89s-14.89,6.67-14.89,14.89c0,8.22,6.67,14.89,14.89,14.89s14.89-6.67,14.89-14.89Z"/></symbol><symbol id="h-Purpose" viewBox="-13.74 -8.79 97.70 97.70"><path class="af" fill="currentColor" stroke="currentColor" stroke-width="2.83" d="m35.1,80.08c.06-2.9.63-16.71,10.5-28,1.79-2.05,10.54-11.61,24.5-12-2.92-.2-14.25-1.38-23.8-12C36.31,16.96,35.27,3.27,35.1.08c-.18,3.34-1.2,16.29-10.5,27.2C14.87,38.7,2.9,39.89.1,40.08c2.62-.02,14.1.22,23.8,10.4,11.060,11.6,11.21,27.09,11.2,29.6Z"/></symbol><symbol id="h-Trust" viewBox="114.85 119.60 678.90 678.90"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="12.69" stroke-linejoin="round" d="M413.5 712.9C316.3 703.8 238.1 639.6 218.6 552.7C208.2 506.7 216.8 458.8 242.4 419.5C268.2 379.9 309.2 353.0 357.0 344.3C371.6 341.6 401.1 341.9 415.0 344.9C473.2 357.2 515.0 396.1 525.5 447.5C527.5 457.4 527.6 477.8 525.6 488.0C518.1 526.9 489.7 557.5 452.3 567.1C412.0 577.4 369.7 557.5 359.0 523.1C356.3 514.5 356.3 501.5 359.0 492.7C366.8 467.5 398.1 455.0 423.6 466.9C439.6 474.4 450.0 490.7 450.0 508.5C450.0 522.0 445.2 532.9 435.1 542.3C425.0 551.6 413.0 555.8 399.5 554.6C393.0 554.1 392.7 554.2 395.1 555.5C396.6 556.3 401.1 558.0 405.1 559.4C445.3 572.9 491.2 552.1 511.0 511.5C518.8 495.7 520.5 487.7 520.4 468.0C520.4 453.4 520.1 450.4 517.8 441.8C499.9 375.7 425.7 335.8 350.8 352.0C289.4 365.3 240.9 412.5 225.5 474.0C217.7 505.0 219.4 539.6 230.3 571.5C251.3 633.0 306.7 682.0 375.5 699.8C497.2 731.4 625.7 662.2 666.4 543.3C679.9 503.6 683.1 461.6 675.5 420.6C655.3 311.3 566.8 225.0 449.0 199.6C429.8 195.5 414.4 193.8 389.8 193.3C349.8 192.4 322.4 195.9 286.2 206.6C279.5 208.6 273.8 210.1 273.6 209.9C273.3 209.7 272.9 208.3 272.5 206.9C271.9 204.4 272.1 204.3 282.2 201.2C316.3 190.9 345.0 186.7 381.5 186.7C430.4 186.7 472.6 195.6 516.5 215.1C595.2 250.2 656.3 319.9 676.9 398.0C700.4 487.3 676.4 577.4 612.0 641.0C587.2 665.5 554.3 686.5 521.5 698.5C488.3 710.7 447.9 716.1 413.5 712.9Z"/><circle class="af" cx="406" cy="513" r="77" fill="currentColor"/></symbol><symbol id="h-Love" viewBox="55.15 41.35 818.29 818.29"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="17.73" stroke-linejoin="round" d="M447.7 779.3C447.3 779.0 447.0 751.3 447.0 717.8C447.0 660.6 446.9 657.0 445.2 657.0C438.8 657.0 418.6 654.5 408.5 652.5C380.3 646.8 350.7 633.7 327.5 616.6C283.2 583.8 253.9 535.0 245.4 479.5C243.1 464.6 243.1 435.4 245.4 420.5C258.2 337.2 317.4 271.2 398.2 250.0C408.4 247.3 424.6 244.8 440.2 243.4L447.0 242.8L447.0 181.9L447.0 121.0L450.0 121.0L453.0 121.0L453.0 181.9L453.0 242.8L459.8 243.4C492.9 246.3 515.5 252.1 540.5 264.3C642.4 314.1 685.5 437.0 636.6 538.5C622.9 567.0 606.0 589.0 583.1 608.2C548.5 637.1 508.9 652.9 461.8 656.5L453.0 657.2L453.0 718.6L453.0 780.0L450.7 780.0C449.4 780.0 448.0 779.7 447.7 779.3ZM447.0 573.2L447.0 496.5L440.9 495.3C424.5 492.2 411.6 480.5 406.0 463.9C404.2 458.7 403.9 455.8 404.2 448.0C404.5 439.5 405.0 437.6 408.2 430.7C413.0 420.6 420.4 413.2 430.2 408.5C434.1 406.6 439.6 404.7 442.2 404.4L447.0 403.7L447.0 326.7L447.0 249.7L435.8 250.3C389.0 252.9 343.0 273.9 308.5 308.5C278.9 338.1 260.3 373.6 252.4 416.2C250.3 427.4 249.4 460.0 250.9 472.6C255.2 508.8 268.9 542.8 291.1 572.2C303.9 589.1 325.2 608.4 343.9 620.0C373.1 638.1 409.3 649.5 438.8 649.9L447.0 650.0L447.0 573.2ZM478.1 648.4C542.8 639.4 599.4 598.8 628.7 540.5C643.7 510.7 650.0 483.9 650.0 450.0C650.0 416.4 643.7 389.3 629.0 359.9C597.5 297.1 532.9 254.2 464.2 250.3L453.0 249.7L453.0 326.6L453.0 403.5L458.8 404.6C480.7 408.8 496.0 427.5 496.0 450.0C496.0 472.4 480.7 491.2 459.1 495.3L453.0 496.5L453.0 573.2L453.0 650.0L460.0 650.0C463.8 650.0 472.0 649.3 478.1 648.4Z"/><circle class="af" cx="449.6" cy="448.9" r="67" fill="currentColor"/></symbol><symbol id="h-Vision" viewBox="-124.39 -49.39 548.78 548.78"><circle class="af" fill="currentColor" stroke="currentColor" stroke-width="15.91" cx="149.058" cy="224.746" r="57"/><path transform="translate(1.97 -8.99)" fill="none" stroke="currentColor" stroke-width="15.91" d="M159.543,176.937c69.24,25.756,109.696,89.241,98.668,152.089c-9.878,56.306-59.391,102.488-124.488,115.542"/><path transform="translate(-1.97 8.99)" fill="none" stroke="currentColor" stroke-width="15.91" d="M140.458,273.062c-69.241-25.755-109.697-89.24-98.669-152.089C51.668,64.668,101.178,18.485,166.278,5.432"/></symbol><symbol id="h-Sovereignty" viewBox="90.16 61.86 720.49 720.49"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="14.89" stroke-linejoin="round" d="M161.0 571.2C161.0 566.3 165.0 540.8 168.1 526.5C183.9 451.8 215.8 388.4 259.5 344.6C302.2 302.0 355.8 277.7 420.4 271.9C438.7 270.2 475.7 271.3 493.2 274.0C566.1 285.0 624.2 320.5 668.2 381.0C700.9 425.9 726.2 489.6 736.5 553.0C739.8 573.3 739.8 574.0 736.1 574.0C733.3 574.0 733.2 573.7 732.5 568.8C726.8 523.2 711.2 471.2 691.0 431.0C653.4 356.0 597.2 307.0 526.1 287.4C472.1 272.5 409.7 273.9 357.5 291.1C322.7 302.6 291.2 322.1 264.6 348.5C220.2 392.5 188.3 457.1 173.1 533.5C170.7 545.6 167.0 569.6 167.0 573.2C167.0 573.6 165.7 574.0 164.0 574.0C161.4 574.0 161.0 573.6 161.0 571.2ZM439.3 564.6C428.0 561.8 416.4 553.3 410.3 543.4C402.0 529.7 402.0 509.9 410.3 495.7C413.6 490.1 423.5 480.9 429.2 478.2C434.9 475.4 444.4 473.0 449.7 473.0C467.2 473.0 483.7 483.5 491.7 499.8C495.5 507.3 495.5 507.5 495.5 519.5C495.5 531.5 495.5 531.7 491.7 539.4C481.8 559.3 460.3 569.7 439.3 564.6Z"/><circle class="af" cx="449" cy="526.6" r="95" fill="currentColor"/></symbol><symbol id="hc-Belonging" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(8.33333) translate(-30.000 -25.420)"><path fill="none" stroke="currentColor" stroke-width="3.48" d="m7.29,47.51s.1,0,.15,0c12.11,0,21.930-9.89,21.93-22.09S19.55,3.33,7.44,3.33c-.05,0-.1,0-.15,0v.28s.1,0,.15,0c11.96,0,21.65,9.76,21.65,21.81s-9.69,21.81-21.65,21.81c-.05,0-.1,0-.15,0v.28Z"/><path fill="none" stroke="currentColor" stroke-width="3.48" d="m52.08,47.51s-.1,0-.15,0c-12.11,0-21.93-9.89-21.93-22.09S39.82,3.33,51.93,3.33c.05,0,.1,0,.15,0v.28s-.1,0-.15,0c-11.96,0-21.65,9.76-21.65,21.81s9.69,21.81,21.65,21.81c.05,0,.1,0,.15,0v.28Z"/><path class="af" fill="currentColor" d="m60,3.65c0-2.01-1.63-3.65-3.65-3.65s-3.640,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m60,47.2c0-2.01-1.63-3.65-3.65-3.65s-3.64,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m7.29,3.65c0-2.01-1.63-3.65-3.65-3.65S0,1.63,0,3.65s1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/><path class="af" fill="currentColor" d="m7.29,47.2c0-2.01-1.63-3.65-3.65-3.65s-3.64,1.63-3.64,3.65,1.63,3.65,3.64,3.65,3.65-1.63,3.65-3.65Z"/></g></symbol><symbol id="hc-Meaning" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(6.84932) translate(-36.500 -36.500)"><path class="af as" fill="currentColor" stroke="currentColor" stroke-width="4.234" d="m36.5,46.99c5.79,0,10.49-4.7,10.49-10.49s-4.7-10.49-10.49-10.49-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="4.234" d="m36.5,22.48c5.79,0,10.49-4.7,10.49-10.49S42.29,1.5,36.5,1.5s-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="4.234" d="m36.5,71.5c5.79,0,10.49-4.7,10.49-10.49s-4.7-10.49-10.49-10.49-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49Z"/><path fill="none" stroke="currentColor" stroke-width="4.234" d="m22.48,36.5c0-5.790-4.7-10.49-10.49-10.49S1.5,30.71,1.5,36.5s4.7,10.49,10.49,10.49,10.49-4.7,10.49-10.49Z"/><path fill="none" stroke="currentColor" stroke-width="4.234" d="m71.5,36.5c0-5.79-4.7-10.49-10.49-10.49s-10.49,4.7-10.49,10.49,4.7,10.49,10.49,10.49,10.49-4.7,10.49-10.49Z"/></g></symbol><symbol id="hc-Why" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(6.77782) translate(-36.885 -31.500)"><polyline fill="none" stroke="currentColor" stroke-width="4.279" points="3.65 20.41 24.41 40.96 3.65 61.5 70.23 61.5"/><polyline fill="none" stroke="currentColor" stroke-width="4.279" points="70.12 20.41 49.36 40.96 70.12 61.5 3.53 61.5"/><path class="af as" fill="currentColor" stroke="currentColor" stroke-width="4.279" d="m51.48,16.39c0-8.22-6.67-14.89-14.89-14.89s-14.89,6.67-14.89,14.89c0,8.22,6.67,14.89,14.89,14.89s14.89-6.67,14.89-14.89Z"/></g></symbol><symbol id="hc-Purpose" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(6.24142) translate(-35.105 -40.055)"><path class="af" fill="currentColor" stroke="currentColor" stroke-width="4.646" d="m35.1,80.08c.06-2.9.63-16.71,10.5-28,1.79-2.05,10.54-11.61,24.5-12-2.92-.2-14.25-1.38-23.8-12C36.31,16.96,35.27,3.27,35.1.08c-.18,3.34-1.2,16.29-10.5,27.2C14.87,38.7,2.9,39.89.1,40.08c2.62-.02,14.1.22,23.8,10.4,11.060,11.6,11.21,27.09,11.2,29.6Z"/></g></symbol><symbol id="hc-Trust" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(0.89815) translate(-454.300 -459.050)"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="25.289" stroke-linejoin="round" d="M413.5 712.9C316.3 703.8 238.1 639.6 218.6 552.7C208.2 506.7 216.8 458.8 242.4 419.5C268.2 379.9 309.2 353.0 357.0 344.3C371.6 341.6 401.1 341.9 415.0 344.9C473.2 357.2 515.0 396.1 525.5 447.5C527.5 457.4 527.6 477.8 525.6 488.0C518.1 526.9 489.7 557.5 452.3 567.1C412.0 577.4 369.7 557.5 359.0 523.1C356.3 514.5 356.3 501.5 359.0 492.7C366.8 467.5 398.1 455.0 423.6 466.9C439.6 474.4 450.0 490.7 450.0 508.5C450.0 522.0 445.2 532.9 435.1 542.3C425.0 551.6 413.0 555.8 399.5 554.6C393.0 554.1 392.7 554.2 395.1 555.5C396.6 556.3 401.1 558.0 405.1 559.4C445.3 572.9 491.2 552.1 511.0 511.5C518.8 495.7 520.5 487.7 520.4 468.0C520.4 453.4 520.1 450.4 517.8 441.8C499.9 375.7 425.7 335.8 350.8 352.0C289.4 365.3 240.9 412.5 225.5 474.0C217.7 505.0 219.4 539.6 230.3 571.5C251.3 633.0 306.7 682.0 375.5 699.8C497.2 731.4 625.7 662.2 666.4 543.3C679.9 503.6 683.1 461.6 675.5 420.6C655.3 311.3 566.8 225.0 449.0 199.6C429.8 195.5 414.4 193.8 389.8 193.3C349.8 192.4 322.4 195.9 286.2 206.6C279.5 208.6 273.8 210.1 273.6 209.9C273.3 209.7 272.9 208.3 272.5 206.9C271.9 204.4 272.1 204.3 282.2 201.2C316.3 190.9 345.0 186.7 381.5 186.7C430.4 186.7 472.6 195.6 516.5 215.1C595.2 250.2 656.3 319.9 676.9 398.0C700.4 487.3 676.4 577.4 612.0 641.0C587.2 665.5 554.3 686.5 521.5 698.5C488.3 710.7 447.9 716.1 413.5 712.9Z"/><circle class="af" cx="406" cy="513" r="77" fill="currentColor"/></g></symbol><symbol id="hc-Love" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(0.74516) translate(-464.300 -450.500)"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="32.918" stroke-linejoin="round" d="M447.7 779.3C447.3 779.0 447.0 751.3 447.0 717.8C447.0 660.6 446.9 657.0 445.2 657.0C438.8 657.0 418.6 654.5 408.5 652.5C380.3 646.8 350.7 633.7 327.5 616.6C283.2 583.8 253.9 535.0 245.4 479.5C243.1 464.6 243.1 435.4 245.4 420.5C258.2 337.2 317.4 271.2 398.2 250.0C408.4 247.3 424.6 244.8 440.2 243.4L447.0 242.8L447.0 181.9L447.0 121.0L450.0 121.0L453.0 121.0L453.0 181.9L453.0 242.8L459.8 243.4C492.9 246.3 515.5 252.1 540.5 264.3C642.4 314.1 685.5 437.0 636.6 538.5C622.9 567.0 606.0 589.0 583.1 608.2C548.5 637.1 508.9 652.9 461.8 656.5L453.0 657.2L453.0 718.6L453.0 780.0L450.7 780.0C449.4 780.0 448.0 779.7 447.7 779.3ZM447.0 573.2L447.0 496.5L440.9 495.3C424.5 492.2 411.6 480.5 406.0 463.9C404.2 458.7 403.9 455.8 404.2 448.0C404.5 439.5 405.0 437.6 408.2 430.7C413.0 420.6 420.4 413.2 430.2 408.5C434.1 406.6 439.6 404.7 442.2 404.4L447.0 403.7L447.0 326.7L447.0 249.7L435.8 250.3C389.0 252.9 343.0 273.9 308.5 308.5C278.9 338.1 260.3 373.6 252.4 416.2C250.3 427.4 249.4 460.0 250.9 472.6C255.2 508.8 268.9 542.8 291.1 572.2C303.9 589.1 325.2 608.4 343.9 620.0C373.1 638.1 409.3 649.5 438.8 649.9L447.0 650.0L447.0 573.2ZM478.1 648.4C542.8 639.4 599.4 598.8 628.7 540.5C643.7 510.7 650.0 483.9 650.0 450.0C650.0 416.4 643.7 389.3 629.0 359.9C597.5 297.1 532.9 254.2 464.2 250.3L453.0 249.7L453.0 326.6L453.0 403.5L458.8 404.6C480.7 408.8 496.0 427.5 496.0 450.0C496.0 472.4 480.7 491.2 459.1 495.3L453.0 496.5L453.0 573.2L453.0 650.0L460.0 650.0C463.8 650.0 472.0 649.3 478.1 648.4Z"/><circle class="af" cx="449.6" cy="448.9" r="67" fill="currentColor"/></g></symbol><symbol id="hc-Vision" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(1.11111) translate(-150.000 -225.000)"><circle class="af" fill="currentColor" stroke="currentColor" stroke-width="26.1" cx="149.058" cy="224.746" r="57"/><path transform="translate(1.97 -8.99)" fill="none" stroke="currentColor" stroke-width="26.1" d="M159.543,176.937c69.24,25.756,109.696,89.241,98.668,152.089c-9.878,56.306-59.391,102.488-124.488,115.542"/><path transform="translate(-1.97 8.99)" fill="none" stroke="currentColor" stroke-width="26.1" d="M140.458,273.062c-69.241-25.755-109.697-89.24-98.669-152.089C51.668,64.668,101.178,18.485,166.278,5.432"/></g></symbol><symbol id="hc-Sovereignty" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="479.5" fill="none" stroke="currentColor" stroke-width="29"/><g transform="translate(500 500) scale(0.84631) translate(-450.400 -422.100)"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="28.266" stroke-linejoin="round" d="M161.0 571.2C161.0 566.3 165.0 540.8 168.1 526.5C183.9 451.8 215.8 388.4 259.5 344.6C302.2 302.0 355.8 277.7 420.4 271.9C438.7 270.2 475.7 271.3 493.2 274.0C566.1 285.0 624.2 320.5 668.2 381.0C700.9 425.9 726.2 489.6 736.5 553.0C739.8 573.3 739.8 574.0 736.1 574.0C733.3 574.0 733.2 573.7 732.5 568.8C726.8 523.2 711.2 471.2 691.0 431.0C653.4 356.0 597.2 307.0 526.1 287.4C472.1 272.5 409.7 273.9 357.5 291.1C322.7 302.6 291.2 322.1 264.6 348.5C220.2 392.5 188.3 457.1 173.1 533.5C170.7 545.6 167.0 569.6 167.0 573.2C167.0 573.6 165.7 574.0 164.0 574.0C161.4 574.0 161.0 573.6 161.0 571.2ZM439.3 564.6C428.0 561.8 416.4 553.3 410.3 543.4C402.0 529.7 402.0 509.9 410.3 495.7C413.6 490.1 423.5 480.9 429.2 478.2C434.9 475.4 444.4 473.0 449.7 473.0C467.2 473.0 483.7 483.5 491.7 499.8C495.5 507.3 495.5 507.5 495.5 519.5C495.5 531.5 495.5 531.7 491.7 539.4C481.8 559.3 460.3 569.7 439.3 564.6Z"/><circle class="af" cx="449" cy="526.6" r="95" fill="currentColor"/></g></symbol></defs></svg>
+
+<style>
+.top{padding:28px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:500;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.mk{display:flex;align-items:center;gap:8px}
+.seg button{min-height:48px}
+.houses{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+.hb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;min-height:44px;background:none;cursor:pointer;font-size:.82rem;font-weight:500}
+.hb[aria-pressed=false]{opacity:.3}
+[hidden]{display:none!important}
+.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}
+.row.tr{grid-template-columns:minmax(0,1fr) auto}
+.row .c{display:block;font-size:.75rem;color:var(--mute);font-weight:400;white-space:normal}
+.reg{border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);text-decoration:none;white-space:nowrap}
+</style>
+<header class="wrap">
+  <div class="top">
+    <h1 class="h">Book</h1>
+    <div class="seg" role="group" aria-label="Mode">
+      <button data-mode="all" aria-pressed="true">All</button>
+      <button data-mode="on" aria-pressed="false">Online</button>
+      <button data-mode="ip" aria-pressed="false">Dancing Zen</button>
+      <button data-mode="vis" aria-pressed="false">1:1</button>
+      <button data-mode="tour" aria-pressed="false">Tours</button>
+    </div>
+  </div>
+  <div class="houses" id="houses" role="group" aria-label="Houses"></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,36px);padding-top:12px;padding-bottom:48px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.months{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.mo{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:none;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;font-family:var(--fd);font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+.mo[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.dow{font-size:.72rem;font-weight:600;color:var(--mute);text-align:center}
+.day{min-height:86px;border-radius:10px;background:var(--tint);padding:6px;border:2px solid transparent;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.day.blank{background:none;cursor:default}
+.day b{font-size:.85rem;font-weight:600}
+.day .ss{display:flex;flex-wrap:wrap;gap:4px}
+.day.has{background:#fff;border-color:var(--line)}
+.day.sel{border-color:var(--gold)}
+.day.mine{box-shadow:inset 0 -4px 0 var(--gold)}
+.day[disabled]{cursor:default;color:#b9aebd}
+@media(max-width:560px){.day{min-height:130px;padding:4px;align-items:center}.day .ss{flex-direction:column}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 4px;flex-wrap:wrap}
+.bar h2{font-size:1.5rem}
+select{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:40px;font-size:16px}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto 44px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.row.hl{background:#faf7f0}
+.row .d{font-weight:600;font-size:.85rem;white-space:nowrap}
+.row .n{font-weight:500}
+.row .t{font-size:.8rem;color:var(--mute)}
+.row .t span{white-space:nowrap}
+.row .p{font-weight:500;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:1.2rem;line-height:1}
+.add[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:600px){.row{grid-template-columns:32px minmax(0,1fr) auto 44px}.row .p,.row .f{display:none}}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .f{font-size:.75rem;color:var(--mute);font-weight:400;margin-left:6px}
+.row .t{white-space:nowrap;font-size:.85rem}
+.mh{font-size:1.6rem;margin:28px 0 4px;scroll-margin-top:8px}
+.dh{position:sticky;top:0;z-index:2;background:#fff;margin:0;padding:12px 4px 6px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);border-bottom:1px solid var(--line)}
+.none{color:var(--mute);padding:20px 4px}
+</style>
+<div class="wrap main">
+<section aria-label="Events">
+  <div class="months" id="months" role="group" aria-label="Month"></div>
+  <div class="bar" id="bar">
+    <select id="tz" aria-label="Time zone for online events">
+      <option value="Australia/Sydney">Sydney</option>
+      <option value="America/Los_Angeles">US Pacific</option><option value="America/New_York">US Eastern</option><option value="Europe/London">UK</option>
+    </select></div>
+  <div id="list"></div>
+</section>
+
+<style>
+.bask{position:sticky;top:16px;border:1.5px solid var(--ink);border-radius:18px;padding:20px}
+@media(max-width:900px){.bask{position:static}}
+.bask h2{font-size:1.7rem}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0 4px}
+.meter i{height:8px;border-radius:4px;background:var(--line);transition:background .3s}.meter i.on{background:var(--gold)}
+.mt{font-size:.8rem;color:var(--mute);margin:0 0 8px}
+.items{list-style:none;margin:0;padding:0;max-height:42vh;overflow:auto}
+.items li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 28px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.85rem}
+.items .s{color:var(--mute);font-size:.75rem}
+.items .p{white-space:nowrap;text-align:right}.items del{color:var(--mute);font-size:.72rem;display:block}
+.x{background:none;border:0;cursor:pointer;color:var(--mute);font-size:1.1rem;width:28px;height:28px;border-radius:50%}.x:hover{background:var(--tint)}
+.addon{margin-top:10px;padding:10px;background:#faf7f0;border-radius:10px;font-size:.82rem;display:flex;gap:8px;align-items:center}
+.addon input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.tot{display:flex;justify-content:space-between;font-size:.85rem;padding:3px 0}
+.tot.big{font-family:var(--fd);font-size:1.6rem;text-transform:uppercase;border-top:1.5px solid var(--ink);margin-top:8px;padding-top:8px}
+.cta{width:100%;margin-top:12px;border:0;border-radius:999px;background:var(--ink);color:#fff;min-height:50px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.cta:disabled{opacity:.3;cursor:default}
+.fine{font-size:.72rem;color:var(--mute);margin:10px 0 0}
+.stk{width:100%;margin:12px 0 2px;border:2px solid var(--gold);border-radius:999px;background:#fff;color:var(--ink);min-height:48px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;cursor:pointer}
+.stk.full{background:var(--gold);color:#000}
+.bh{display:flex;justify-content:space-between;align-items:center}
+.clr{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:.8rem;min-height:36px}
+</style>
+<aside class="bask" aria-label="Your events">
+  <div class="bh"><h2 class="h">Your events</h2><button class="clr" id="clr" hidden>Clear</button></div>
+  <button class="stk" id="stk"></button>
+  <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="mt" id="mt"></p>
+  <ul class="items" id="items"></ul>
+  <div id="addon"></div>
+  <div id="totals"></div>
+  <button class="cta" id="go" disabled>Checkout</button>
+  <p class="fine">USD · GST incl. in Australia · Joining details by email</p>
+</aside>
+</div>
+
+<style>
+.pol{background:var(--tint);padding:20px 0}
+.pol .g{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.82rem}
+.pol b{color:var(--gold);margin-right:6px}
+</style>
+<footer class="pol"><div class="wrap g">
+  <span><b>↺</b>Full refund 7+ days online · 14+ days in person</span>
+  <span><b>⇄</b>Move up to 24 h before</span>
+  <span><b>5</b>5 stack: no refunds</span>
+  <span><b>✕</b>No transfers</span>
+</div></footer>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(53,23,63,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.card{background:#fff;border-radius:18px;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.card h2{font-size:1.7rem}
+.card table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.card td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:middle}.card td:last-child{text-align:right;white-space:nowrap}
+.card td .hs{display:inline-block;vertical-align:middle;margin-right:6px}
+.card small{color:var(--mute)}
+.card label{display:flex;gap:10px;align-items:center;font-size:.85rem;margin:8px 0}
+.card input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.note{font-size:.75rem;color:var(--mute);margin-top:8px}
+.back{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:8px 0}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dh">
+  <div class="card">
+    <h2 class="h" id="dh">Review</h2>
+    <table id="sum"></table>
+    <label><input type="checkbox" id="terms"> I agree to the terms and refund rules</label>
+    <label><input type="checkbox" id="mkt"> NAVA news (optional)</label>
+    <button class="cta" id="pay" disabled>Pay with Stripe</button>
+    <p class="note" id="pn">Name, email and country on the secure Stripe page.</p>
+    <button class="back" id="back">Back</button>
+  </div>
+</div>
+
+<script>
+{
+// House colours from DESIGN HQ House Symbols
+const HC={"Belonging": "#27A793", "Meaning": "#09693B", "Why": "#BA4195", "Purpose": "#7A3F9A", "Trust": "#544EAF", "Love": "#9B3352", "Vision": "#BF5425", "Sovereignty": "#B9A069"};
+const HOUSES=Object.keys(HC);
+const STACK=0.30, ONE=759, ONEOFF=0.20;
+const FAM={DIS:'Disruptions',THR:'Thresholds',RIT:'Rites',REC:'Reckonings',CAT:'Catalysts',ANC:'Anchors'};
+const LV={DIS:'All levels',THR:'All levels',RIT:'All levels',REC:'New to Constellations',CAT:'Experienced Constellators',ANC:'Experiential · refunded after attending'};
+// Online, Sydney: 6–8, 8:30–10:30, 11–1 (= Adelaide 5:30, 8, 10:30; Nava, 11 Dec 2026). EVENTS_MASTER_2027 › Online Dates: [Disruptions house, Thresholds name, house, Rites name, house]
+const OW=[['Belonging','Price Tag','Purpose','Rites of Grace','Vision'],['Meaning','A Matter of Trust','Trust','Rites of Reverence','Sovereignty'],['Why','Love is in the Care','Love','Rites of Freedom','Belonging'],['Purpose','Chain Reaction','Vision','Rites of Wisdom','Meaning'],['Trust','Sensual Revolution','Sovereignty','Rites of Groove','Why'],['Love','The Shape of You','Belonging','Rites of Plenty','Purpose'],['Vision','Close to You','Meaning','Rites of Wonder','Trust'],['Sovereignty','It\'s Time for Liberation','Why','Rites of Truth','Love']];
+// Online Event IDs from EVENTS_MASTER_2027 › Catalogue!C,U
+const OID={"Belonging": "DIS-01", "Meaning": "DIS-02", "Why": "DIS-03", "Purpose": "DIS-04", "Trust": "DIS-05", "Love": "DIS-06", "Vision": "DIS-07", "Sovereignty": "DIS-08", "The Shape of You": "THR-01", "Close to You": "THR-02", "It's Time for Liberation": "THR-03", "Price Tag": "THR-04", "A Matter of Trust": "THR-05", "Love is in the Care": "THR-06", "Chain Reaction": "THR-07", "Sensual Revolution": "THR-08", "Rites of Freedom": "RIT-01", "Rites of Wisdom": "RIT-02", "Rites of Groove": "RIT-03", "Rites of Plenty": "RIT-04", "Rites of Wonder": "RIT-05", "Rites of Truth": "RIT-06", "Rites of Grace": "RIT-07", "Rites of Reverence": "RIT-08"};
+const OC=['2027-03-03','2027-05-05','2027-07-07','2027-09-08'];
+// EVENTS_MASTER_2027 › In-person Dates
+const IW=[[['ANC-03','All That Was Jazz','Why'],['REC-01','It\'s a Family Affair','Belonging'],['REC-02','Like a Phoenix','Meaning'],['ANC-04','Hocus Focus','Purpose'],['CAT-05','We Are Family','Trust'],['CAT-06','Free Your Mind','Love']],
+[['ANC-05','Body Language','Trust'],['REC-03','Higher Ground','Why'],['REC-04','Money Makes the World Fall Down','Purpose'],['ANC-06','Tainted Love','Love'],['CAT-07','I\'ve Had the Time of My Life','Vision'],['CAT-08','About Damn Time','Sovereignty']],
+[['ANC-07','Born to Be Wild','Vision'],['REC-05','Who Runs the World','Trust'],['REC-06','Outta Love','Love'],['ANC-08','Joy. Actually','Sovereignty'],['CAT-01','Let Love In','Belonging'],['CAT-02','Working 9 to Life','Meaning']],
+[['ANC-01','Walking Alone Together','Belonging'],['REC-07','La Vie Bohème','Vision'],['REC-08','A Woman\'s Worth','Sovereignty'],['ANC-02','Terms of Discernment','Meaning'],['CAT-03','Internal Flame','Why'],['CAT-04','Empire State of Kind','Purpose']]];
+const SLOT=[[0,18],[1,10],[1,14],[1,18],[2,10],[2,14]];
+const addD=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const pad=n=>String(n).padStart(2,'0');
+const EV=[];
+OC.forEach(c=>OW.forEach((w,wi)=>{const d=addD(c,wi*7);
+  [['DIS',w[0],w[0]],['THR',w[1],w[2]],['RIT',w[3],w[4]]].forEach(([f,n,h],i)=>EV.push({id:OID[n],key:`${OID[n]}_${d}`,f,n,h,d,hr:[6,8.5,11][i],len:2,tzh:'Australia/Sydney',mode:'on',price:69}))}));
+for(let k=0;k<15;k++){const fri=addD('2027-03-05',k*14);IW[k%4].forEach((e,i)=>{const [o,hr]=SLOT[i],d=addD(fri,o);EV.push({id:e[0],key:`${e[0]}_${d}`,f:e[0].slice(0,3),n:e[1],h:e[2],d,hr,len:3,tzh:'Australia/Adelaide',mode:'ip',price:89})})}
+EV.sort((a,b)=>a.d.localeCompare(b.d)||a.hr-b.hr);
+const BY=Object.fromEntries(EV.map(e=>[e.key,e]));
+// EVENTS_MASTER_2027 › Visioning (VIS-01 to VIS-08, US$759 private online 3 h) and Tour tabs. Tours: Register your interest only (Nava, 12 Dec).
+const VIS=[['VIS-01','NAVA Vision','A fresh rhythm for seeing.'],['VIS-02','Multi Vision','The capacity for many visions.'],['VIS-03','Synchro Vision','Simultaneous visions.'],['VIS-04','Stella Vision','Vision has a bloodline.'],['VIS-05','Holo Vision','Recovering vision beyond a single point.'],['VIS-06','Omni Vision','Intergenerational vision.'],['VIS-07','Lost Vision','The vision that got away.'],['VIS-08','Timeless Vision','A vision that doesn\'t expire.']];
+VIS.forEach(([id,n,tl])=>BY[id]={id,key:id,n,tl,mode:'vis',price:759});
+const TOURS=[['Bright Lights, Lonely City','Los Angeles · Sydney'],['A State of Divergency','Los Angeles · Sydney · Adelaide'],['AI, TikTok & All That Jazz','Los Angeles · Sydney'],['The Only Way Is to Look Up','Los Angeles'],['Have Your Cake and Eat It Too','Los Angeles · Sydney · Adelaide'],['Artificial Irrelevance','Los Angeles · Sydney'],['The Art of Giving a ***K','Adelaide']];
+const ico=e=>e.mode==='vis'?'<svg class="hs" role="img" aria-label="1:1"><title>1:1</title><use href="#ic-N"/></svg>':sym(e.h,e.mode);
+const meta=e=>e.mode==='vis'?'Private · Online · 3 h':`${when(e).dm} · ${when(e).time}`;
+
+function off(tz,ms){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-ms}
+function utc(d,hr,tz){const [y,m,dd]=d.split('-').map(Number);const L=Date.UTC(y,m-1,dd,0,Math.round(hr*60));let g=L;for(let i=0;i<2;i++)g=L-off(tz,g);return g}
+const ft=(ms,tz)=>new Intl.DateTimeFormat('en-AU',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms)).replace(':00','').replace(/\s/g,'');
+const fd=(ms,tz,o)=>new Intl.DateTimeFormat('en-AU',{timeZone:tz,...o}).format(new Date(ms));
+function when(e){const tz=e.mode==='on'?S.tz:e.tzh,s=utc(e.d,e.hr,e.tzh),en=s+e.len*3600000;
+  return{day:fd(s,tz,{weekday:'short',day:'numeric'}),dm:fd(s,tz,{day:'numeric',month:'short'}),time:`${ft(s,tz)}–${ft(en,tz)}`}}
+const mname=(m,o={month:'short'})=>fd(Date.UTC(+m.slice(0,4),+m.slice(5)-1,15),'UTC',o);
+
+const S={mode:'all',on:new Set(HOUSES),month:'2027-03',day:'',tz:'Australia/Sydney',cart:[],one:false};
+try{const g=JSON.parse(localStorage.getItem('nava-book')||'{}');if(Array.isArray(g.cart))S.cart=g.cart.filter(k=>BY[k]);S.one=!!g.one}catch(e){}
+try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone,m={'Australia/Melbourne':'Australia/Sydney','Australia/Brisbane':'Australia/Sydney','America/Chicago':'America/New_York','America/Denver':'America/Los_Angeles'};const v=m[z]||z;if([...document.querySelectorAll('#tz option')].some(o=>o.value===v))S.tz=v}catch(e){}
+const save=()=>{try{localStorage.setItem('nava-book',JSON.stringify({cart:S.cart,one:S.one}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace('.00','');
+const sym=(h,m)=>{const lab=`${h} · ${m==='ip'?'Dancing Zen':'Online'}`;
+  return m==='ip'?`<svg class="hs" viewBox="0 0 100 100" role="img" aria-label="${lab}"><title>${lab}</title><circle cx="50" cy="50" r="50" fill="${HC[h]}"/><use href="#h-${h}" x="23" y="23" width="54" height="54" style="color:#fff"/></svg>`
+  :`<svg class="hs" style="color:${HC[h]}" role="img" aria-label="${lab}"><title>${lab}</title><use href="#hc-${h}"/></svg>`};
+const vis=()=>EV.filter(e=>S.on.has(e.h)&&(S.mode==='all'||e.mode===S.mode));
+const months=[...new Set(EV.map(e=>e.d.slice(0,7)))];
+$('tz').value=S.tz;
+
+function drawHouses(){$('houses').innerHTML=HOUSES.map(h=>`<button class="hb" data-h="${h}" aria-pressed="${S.on.has(h)}">${sym(h)}${h}</button>`).join('')}
+function drawMonths(){$('months').innerHTML=months.map(m=>`<button class="mo" data-m="${m}" aria-pressed="${m===S.month}">${mname(m)}</button>`).join('')}
+function drawCal(){}
+function drawList(){
+  if(S.mode==='vis'){$('list').innerHTML='<h2 class="h mh">1:1 Visioning</h2>'+VIS.map(([id,n,tl])=>{const on=S.cart.includes(id);return`<div class="row${on?' hl':''}">${ico(BY[id])}<span class="n">${esc(n)}<span class="f">${esc(tl)}</span></span><span class="t">3 h</span><span class="p">${usd(759)}</span><button class="add" data-k="${id}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(n)}">${on?'✓':'+'}</button></div>`}).join('');return}
+  if(S.mode==='tour'){$('list').innerHTML='<h2 class="h mh">Tours</h2>'+TOURS.map(([n,c])=>`<div class="row tr"><span class="n">${esc(n)}<span class="c">${c}</span></span><a class="reg" href="/tour">Register your interest</a></div>`).join('');return}
+  let h='',m='',d='';
+  vis().forEach(e=>{const mo=e.d.slice(0,7);
+    if(mo!==m){m=mo;h+=`<h2 class="h mh" id="m-${mo}">${mname(mo,{month:'long',year:'numeric'})}</h2>`}
+    if(e.d!==d){d=e.d;h+=`<h3 class="dh" id="d-${d}">${fd(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8),12),'UTC',{weekday:'long',day:'numeric',month:'long'})}</h3>`}
+    const w=when(e),on=S.cart.includes(e.key);
+    h+=`<div class="row${on?' hl':''}">${sym(e.h,e.mode)}<span class="n" title="${FAM[e.f]} · ${e.mode==='on'?'Online':'Dancing Zen'} · ${LV[e.f]}">${esc(e.n)}<span class="f">${FAM[e.f]} · ${LV[e.f]}</span></span><span class="t">${w.time}</span><span class="p">${usd(e.price)}</span><button class="add" data-k="${e.key}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(e.n)}, ${w.dm}">${on?'✓':'+'}</button></div>`});
+  $('list').innerHTML=h||'<p class="none">No events.</p>'}
+
+function calc(){const it=S.cart.map(k=>BY[k]),e5=it.filter(e=>e.mode!=='vis'),n5=e5.length,stacks=Math.floor(n5/5),cut=stacks*5;
+  const lines=e5.map((e,i)=>({e,s:i<cut,p:i<cut?e.price*(1-STACK):e.price})).concat(it.filter(e=>e.mode==='vis').map(e=>({e,s:false,p:e.price})));if(!stacks)S.one=false;
+  const sub=it.reduce((a,e)=>a+e.price,0),ev=lines.reduce((a,l)=>a+l.p,0);return{lines,stacks,n5,sub,ev,tot:ev+(S.one?ONE*(1-ONEOFF):0)}}
+function drawCart(){const c=calc(),n=S.cart.length,m=c.n5,r=m%5;
+  [...$('meter').children].forEach((b,i)=>b.classList.toggle('on',m>0&&(r===0||i<r)));
+  $('mt').textContent=!m?'Pick any 5 online or Dancing Zen events':r===0?'30% off applied':'Add events from the list';
+  $('items').innerHTML=n?c.lines.map(l=>`<li>${ico(l.e)}<div><div>${esc(l.e.n)}</div><div class="s">${meta(l.e)}</div></div><div class="p">${l.s?`<del>${usd(l.e.price)}</del>`:''}${usd(l.p)}</div><button class="x" data-rm="${l.e.key}" aria-label="Remove ${esc(l.e.n)}">×</button></li>`).join(''):'<li style="display:block;color:var(--mute);font-size:.85rem;padding:6px 0">Tap + to add</li>';
+  $('addon').innerHTML=c.stacks?`<label class="addon"><input type="checkbox" id="one" ${S.one?'checked':''}><span>+ Private 1:1 with NAVA · 3 h · <del>${usd(ONE)}</del> <b>${usd(ONE*(1-ONEOFF))}</b></span></label>`:'';
+  $('totals').innerHTML=n?`${c.stacks?`<div class="tot"><span>5 stack −30%</span><span>−${usd(c.sub-c.ev)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${usd(c.tot)}</span></div>`:'';
+  $('stk').textContent=!m?'Start a 5 stack · 30% off':r===0?(c.stacks>1?c.stacks+' × ':'')+'5 stack ✓ · 30% off':`5 stack · ${r} / 5 · pick ${5-r} more`;$('stk').classList.toggle('full',m>0&&r===0);$('clr').hidden=!n;
+  $('go').disabled=!n;save()}
+function drawSeg(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));const x=S.mode==='vis'||S.mode==='tour';['houses','months','bar'].forEach(i=>$(i).hidden=x)}
+function draw(){drawSeg();drawHouses();drawMonths();drawCal();drawList();drawCart()}
+
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,input');if(!t)return;
+  if(t.dataset.mode){S.mode=t.dataset.mode;drawSeg();drawCal();drawList()}
+  else if(t.dataset.h){S.on.has(t.dataset.h)?S.on.delete(t.dataset.h):S.on.add(t.dataset.h);if(!S.on.size)HOUSES.forEach(h=>S.on.add(h));drawHouses();drawCal();drawList()}
+  else if(t.dataset.m){S.month=t.dataset.m;drawMonths();const el=$('m-'+S.month);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.dataset.day){S.day=S.day===t.dataset.day?'':t.dataset.day;drawCal();drawList()}
+  else if(t.dataset.k){const i=S.cart.indexOf(t.dataset.k);i>-1?S.cart.splice(i,1):S.cart.push(t.dataset.k);drawCal();drawList();drawCart()}
+  else if(t.dataset.rm){S.cart=S.cart.filter(k=>k!==t.dataset.rm);drawCal();drawList();drawCart()}
+  else if(t.id==='one'){S.one=t.checked;drawCart()}
+  else if(t.id==='go')openDlg();
+  else if(t.id==='stk'){$('list').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.id==='clr'){S.cart=[];S.one=false;drawCal();drawList();drawCart()}
+  else if(t.id==='back')$('dlg').hidden=true;
+  else if(t.id==='terms')$('pay').disabled=!t.checked;
+  else if(t.id==='pay')$('pn').textContent='Preview: opens Stripe Checkout at build.';
+});
+$('tz').addEventListener('change',e=>{S.tz=e.target.value;drawList();drawCart()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').hidden=true});
+function openDlg(){const c=calc();
+  $('sum').innerHTML=c.lines.map(l=>`<tr><td>${ico(l.e)}${esc(l.e.n)}<br><small>${l.e.id} · ${meta(l.e)}${l.s?' · 5 stack':''}</small></td><td>${usd(l.p)}</td></tr>`).join('')+
+  (S.one?`<tr><td>Private 1:1 with NAVA<br><small>VIS · 5 stack</small></td><td>${usd(ONE*(1-ONEOFF))}</td></tr>`:'')+`<tr><td><b>Total USD</b></td><td><b>${usd(c.tot)}</b></td></tr>`;
+  $('terms').checked=false;$('pay').disabled=true;$('dlg').hidden=false;$('terms').focus()}
+// /book-events?event=DIS-01 (or #event= in preview): open on that event's next date and add it to the basket (16 Dec, Nava)
+try{const q=new URLSearchParams(location.search).get('event')||(location.hash.match(/event=([A-Z]{3}-\d{2})/)||[])[1];const e=q&&EV.find(x=>x.id===q);if(e){S.month=e.d.slice(0,7);S.day=e.d;if(!S.cart.includes(e.key))S.cart.push(e.key);}else if(q&&BY[q]&&BY[q].mode==='vis'){S.mode='vis';if(!S.cart.includes(q))S.cart.push(q);}}catch(e){}
+draw();if(S.day){const el=$('d-'+S.day);if(el)el.scrollIntoView({block:'start'})}
+}
+</script>
+<!-- NVM FOOTER START v2 (NAVA footer) -->
+<!-- NAVA FOOTER START -->
+<style id="nava-footer-css">
+/* NAVA site footer — one shared footer for every page. Edit here only. */
+.nf,.nf-ack{font-family:'Montserrat',Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;box-sizing:border-box;--gold:#B9A069;--font-display:'Barlow Condensed','Arial Narrow',sans-serif}
+.nf a{color:inherit;text-decoration:none}
+.nf .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,5vw,5rem)}
+.nf{background:#000;color:#fff;border-top:1px solid var(--gold);padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
+.nf-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.nf-logo{height:26px;width:auto;display:block;margin-bottom:1.4rem}
+.nf-about p{font-size:.95rem;line-height:1.6;color:#d8d8d8;max-width:44ch;margin:0}
+.nf-sig{display:block;height:64px;width:auto;object-fit:contain;margin:1.5rem 0 1.8rem}
+.nf-follow{margin-top:1.8rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.nf-follow span{font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;flex-basis:100%;margin-bottom:.2rem}
+.nfs{display:inline-flex;width:22px;height:22px;color:#fff}
+.nfs svg{width:100%;height:100%}
+.nfs:hover{color:var(--gold)}
+.nf-links{display:grid;grid-template-columns:max-content max-content;gap:1.5rem 3.5rem;margin-top:2.4rem}
+.nf-links ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.95rem}
+.nf-links a{white-space:nowrap;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
+.nf-links a:hover{color:var(--gold)}
+.nf-brands{display:flex;flex-direction:column;gap:1.1rem;justify-self:end}
+@media(max-width:860px){.nf-brands{justify-self:start}}
+.nfb{display:flex;align-items:center;gap:1rem}
+.nfb img{width:52px;height:52px;border-radius:50%;flex:none}
+.nfb b{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
+.nfb small{display:block;color:#a9a9a9;font-size:.8rem;margin-top:.15rem}
+.nfb:hover b{color:var(--gold)}
+.nf-ack{background:#000;color:#fff;border-top:1px solid var(--gold,#B9A069);padding:clamp(2rem,4vw,3rem) 0}
+.nf-ack .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,5vw,5rem)}
+.nf-ack+.nf{border-top:1px solid #222}
+.nf-ack .nf-k{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-size:.95rem;margin:0 0 .6rem}
+.nf-ack p:last-child{font-size:.85rem;line-height:1.55;color:#cfcfcf;max-width:70ch;margin:0}
+@media(max-width:860px){.nf-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.nf-links{column-gap:1.6rem}.nf-links a{font-size:.78rem}}
+@media(max-width:600px){.nf-grid{grid-template-columns:1fr}}
+
+.nf-bottom{display:flex;flex-wrap:wrap;gap:.6rem 2rem;border-top:1px solid #222;margin-top:1.8rem;padding-top:1.4rem}
+.nf-bottom a{font-size:.78rem;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd}
+.nf-bottom a:hover{color:var(--gold)}
+
+/* Mobile: one clear column, easy to tap */
+@media(max-width:600px){
+  .nf-links{grid-template-columns:1fr;gap:0;margin-top:2rem}
+  .nf-links ul{gap:0}
+  .nf-links ul+ul{border-top:1px solid #222;margin-top:.6rem;padding-top:.6rem}
+  .nf-links a{display:block;padding:.7rem 0;font-size:.86rem}
+  .nf-brands{margin-top:.5rem}
+  .nf-bottom{flex-direction:column;gap:.9rem}
+  .nf-bottom a{padding:.15rem 0}
+}
+
+@media(min-width:601px) and (max-width:860px){.nf-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;justify-self:stretch;margin-top:.5rem}}
+.nf *,.nf-ack *{box-sizing:border-box}
+.nf ul{margin:0;padding:0}
+.nf img,.nf svg{max-width:none}
+</style>
+<section class="nf-ack" aria-label="Acknowledgement of Country">
+  <div class="wrap">
+      <p class="nf-k">Acknowledgement of Country</p>
+      <p>We pay deep respect to the original owners of this land and to their descendants who walk softly. We bow to their ancestors, and the generations yet to come.</p>
+  </div>
+</section>
+<footer class="nf">
+  <div class="wrap">
+    <div class="nf-grid">
+      <div class="nf-about">
+        <svg class="nf-logo" viewBox="-37.63 -37.63 1956.55 497.19" role="img" aria-label="NAVA"><g fill="none" stroke="#B9A069" stroke-width="18.05" stroke-linecap="butt" stroke-linejoin="round"><path d="M9.03,412.12 V9.83 L193.37,191.95"/><path d="M231.89,230.00 L416.23,412.12 V9.83"/></g><circle cx="9.03" cy="412.12" r="9.03" fill="#B9A069"/><circle cx="416.23" cy="9.83" r="9.03" fill="#B9A069"/><g fill="#B9A069" transform="translate(-22.60 -3.00)"><path d="M927.48,4.754c-3.53-2.574-8.489-2.298-11.674,0.89L511.911,409.538c-3.525,3.525-3.525,9.24,0,12.765 c3.525,3.523,9.24,3.523,12.763,0l195.344-195.344l195.339,195.344c2.986,2.984,7.527,3.412,10.993,1.341 c3.59-1.191,6.197-4.536,6.197-8.528V12.829C932.547,9.272,930.471,6.224,927.48,4.754 M914.496,32.481v363.431L732.78,214.197 L914.496,32.481z"/><path d="M1415.904,5.644c-3.525-3.525-9.24-3.525-12.765,0l-390.461,390.462V12.828c0-4.985-4.041-9.026-9.026-9.026 c-4.985,0-9.026,4.041-9.026,9.026v402.288c0,4.165,2.834,7.633,6.669,8.675c3.43,1.888,7.809,1.418,10.715-1.488l403.894-403.894 C1419.429,14.884,1419.429,9.169,1415.904,5.644"/><path d="M1901.264,409.539L1497.369,5.645c-3.185-3.187-8.144-3.463-11.674-0.89 c-2.991,1.47-5.067,4.518-5.067,8.074v402.288c0,3.989,2.607,7.337,6.197,8.528c3.466,2.071,8.007,1.643,10.993-1.344 l195.339-195.342l195.344,195.342c3.523,3.525,9.237,3.525,12.763,0C1904.789,418.779,1904.789,413.062,1901.264,409.539 M1498.679,395.913V32.482l181.715,181.715L1498.679,395.913z"/></g></svg>
+        <p>NAVA is a live composition choreographer, progressive constellator and vision-shaping entrepreneur.</p>
+        <div class="nf-follow"><span>Hang with NAVA</span><a class="nfs" href="#" aria-label="NAVA on Substack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15v2.4h-15zM4.5 7.3h15v2.4h-15zM4.5 11.6h15V21l-7.5-4.2L4.5 21z"/></svg></a><a class="nfs" href="#" aria-label="NAVA on YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#000"/></svg></a><a class="nfs" href="https://www.instagram.com/nava.vision/" target="_blank" rel="noopener" aria-label="NAVA on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="nfs" href="https://www.tiktok.com/@nava.vision" target="_blank" rel="noopener" aria-label="NAVA on TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h2.6c.3 2 1.7 3.4 3.7 3.6v2.6c-1.4 0-2.7-.4-3.7-1.1v6.6a5 5 0 1 1-5-5c.3 0 .6 0 .9.1v2.7a2.4 2.4 0 1 0 1.5 2.2z"/></svg></a><a class="nfs" href="https://www.facebook.com/profile.php?id=61582544502402" target="_blank" rel="noopener" aria-label="NAVA Grace on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.6V21z"/></svg></a><a class="nfs" href="#" aria-label="NAVA on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="9" width="3.6" height="11.5"/><circle cx="5.3" cy="5.4" r="2.1"/><path d="M10 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.7 0 4.4 2.4 4.4 5.6v6.2h-3.6v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.6H10z"/></svg></a></div>
+        <nav class="nf-links" aria-label="Footer">
+          <ul>
+            <li><a href="/whats-possible">What&rsquo;s Possible</a></li><li><a href="/events">Events</a></li><li><a href="/work-with-me">Work with Me</a></li><li><a href="/mirrorballing">Mirrorballing&trade;</a></li><li><a href="/about-nava">About NAVA</a></li><li><a href="/my-events">My Events</a></li>
+          </ul>
+          <ul>
+            <li><a href="/connect">Connect</a></li><li><a href="/event-terms">Event Terms</a></li><li><a href="/booking-and-cancellation">Booking &amp; Cancellation</a></li><li><a href="/code-of-conduct">Code of Conduct</a></li><li><a href="/photography-and-media">Photography &amp; Media</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="nf-brands"><a class="nfb" href="https://melanointernational.com" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220.0%200.0%20200.0%20200.0%22%20width%3D%22200%22%20height%3D%22200%22%20role%3D%22img%22%20aria-label%3D%22Melano%22%3E%3Ctitle%3EMelano%3C/title%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.2%22%3E%3C/circle%3E%3Cg%20transform%3D%22translate%28100%20100%29%20scale%280.92%29%20translate%28-100%20-100%29%22%3E%3Cpolyline%20points%3D%2252%2C100%2052%2C164%20100%2C100%20148%2C164%20148%2C100%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%224.8%22%20stroke-miterlimit%3D%2210%22%3E%3C/polyline%3E%3Cpolyline%20points%3D%2252%2C100%2052%2C36%20100%2C100%20148%2C36%20148%2C100%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224.8%22%20stroke-miterlimit%3D%2210%22%3E%3C/polyline%3E%3Cline%20x1%3D%2226%22%20y1%3D%22100%22%20x2%3D%22174%22%20y2%3D%22100%22%20stroke%3D%22%23B9A069%22%20stroke-width%3D%221.8%22%3E%3C/line%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%227.5%22%20fill%3D%22%23B9A069%22%3E%3C/circle%3E%3C/g%3E%3C/svg%3E" alt="" width="52" height="52"><span><b>Melano International</b><small>melanointernational.com</small></span></a><a class="nfb" href="https://dancingzen.com" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-153.0%20-153.0%20306.0%20306.0%22%20width%3D%22306.0%22%20height%3D%22306.0%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224.5%22%3E%3C/circle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M31.5%2031.2%20L31.5%20-83.5%20L-31%20-83.5%20A80%2063.5%200%200%200%20-55%2040.6%22%3E%3C/path%3E%0A%3Cpath%20d%3D%22M-31.5%20-31.2%20L-31.5%2083.5%20L31%2083.5%20A80%2063.5%200%200%200%2055%20-40.6%22%3E%3C/path%3E%0A%3Cpath%20d%3D%22M-31.5%20-31.2%20L31.5%2031.2%20L31.5%20-31.2%20L-31.5%2031.2%20Z%22%3E%3C/path%3E%0A%3C/g%3E%3C/svg%3E" alt="" width="52" height="52"><span><b>Dancing Zen</b><small>dancingzen.com</small></span></a><a class="nfb" href="https://constellating.life" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-447.5%20-297.4%20594.8%20594.8%22%20width%3D%22595%22%20height%3D%22595%22%3E%3Ccircle%20cx%3D%22-150.2%22%20cy%3D%220%22%20r%3D%22263.4%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%228%22%3E%3C/circle%3E%3Cg%20fill%3D%22%23FFFFFF%22%3E%3Ccircle%20cx%3D%22-101.84%22%20cy%3D%22-58.80%22%20r%3D%2227.30%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-101.84%22%20cy%3D%2258.80%22%20r%3D%2227.30%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-189.14%22%20cy%3D%22-109.20%22%20r%3D%2219.32%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-215.08%22%20cy%3D%22-37.92%22%20r%3D%2219.32%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-215.08%22%20cy%3D%2237.92%22%20r%3D%2219.32%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-189.14%22%20cy%3D%22109.20%22%20r%3D%2219.32%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-276.44%22%20cy%3D%22-159.60%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-297.13%22%20cy%3D%22-116.62%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-311.20%22%20cy%3D%22-71.03%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-318.31%22%20cy%3D%22-23.85%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-318.31%22%20cy%3D%2223.85%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-311.20%22%20cy%3D%2271.03%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-297.13%22%20cy%3D%22116.62%22%20r%3D%2212.60%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-276.44%22%20cy%3D%22159.60%22%20r%3D%2212.60%22%3E%3C/circle%3E%3C/g%3E%3Ccircle%20cx%3D%220.00%22%20cy%3D%220.00%22%20r%3D%2231.50%22%20fill%3D%22%23BA9F68%22%3E%3C/circle%3E%3C/svg%3E" alt="" width="52" height="52"><span><b>Constellating Life™</b><small>constellating.life</small></span></a><a class="nfb" href="https://mirrorballing.com" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-152.0%20-152.0%20304.0%20304.0%22%20width%3D%22304%22%20height%3D%22304%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224%22%3E%3C/circle%3E%3Ccircle%20cx%3D%220.00%22%20cy%3D%22-106.36%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2227.53%22%20cy%3D%22-102.74%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2253.18%22%20cy%3D%22-92.11%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2275.21%22%20cy%3D%22-75.21%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2292.11%22%20cy%3D%22-53.18%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22102.74%22%20cy%3D%22-27.53%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22106.36%22%20cy%3D%220.00%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22102.74%22%20cy%3D%2227.53%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2292.11%22%20cy%3D%2253.18%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2275.21%22%20cy%3D%2275.21%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2253.18%22%20cy%3D%2292.11%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2227.53%22%20cy%3D%22102.74%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%220.00%22%20cy%3D%22106.36%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-27.53%22%20cy%3D%22102.74%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-53.18%22%20cy%3D%2292.11%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-75.21%22%20cy%3D%2275.21%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-92.11%22%20cy%3D%2253.18%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-102.74%22%20cy%3D%2227.53%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-106.36%22%20cy%3D%220.00%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-102.74%22%20cy%3D%22-27.53%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-92.11%22%20cy%3D%22-53.18%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-75.21%22%20cy%3D%22-75.21%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-53.18%22%20cy%3D%22-92.11%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%22-27.53%22%20cy%3D%22-102.74%22%20r%3D%225.64%22%20fill%3D%22%23FFFFFF%22%3E%3C/circle%3E%3Ccircle%20cx%3D%220.00%22%20cy%3D%220.00%22%20r%3D%2282.43%22%20fill%3D%22%23B9A069%22%3E%3C/circle%3E%3C/svg%3E" alt="" width="52" height="52"><span><b>Mirrorballing™</b><small>mirrorballing.com</small></span></a><a class="nfb" href="/podcast"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-7.14%20-7.14%20314.28%20314.28%22%20width%3D%22314.28%22%20height%3D%22314.28%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22150%22%20r%3D%22144%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22%3E%3C/circle%3E%3Cg%20transform%3D%22translate%2852.00%2084.37%29%20scale%281.14620%29%20translate%28-10%20-36%29%22%3E%3Cpath%20d%3D%22M30%2060L82%20150L134%2060C142%2038%20170%2034%20170%2060%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C/path%3E%3Cpath%20d%3D%22M164%2060H176A4%204%200%200%201%20180%2064V146A4%204%200%200%201%20176%20150H164A4%204%200%200%201%20160%20146V64A4%204%200%200%201%20164%2060ZM160%2074H180V77H160Z%20M160%20133H180V136H160Z%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%3E%3C/path%3E%3Cpath%20d%3D%22M27%2041L30.08%2048.92L38%2052L30.08%2055.08L27%2063L23.92%2055.08L16%2052L23.92%2048.92Z%22%20fill%3D%22%23BA9F68%22%3E%3C/path%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2244%22%20r%3D%222.2%22%20fill%3D%22%23BA9F68%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2238%22%20r%3D%221.8%22%20fill%3D%22%23BA9F68%22%3E%3C/circle%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2266%22%20r%3D%221.8%22%20fill%3D%22%23BA9F68%22%3E%3C/circle%3E%3C/g%3E%3C/svg%3E" alt="" width="52" height="52"><span><b>Vision Impossible</b><small>The podcast</small></span></a></div>
+    </div>
+    <div class="nf-bottom"><span style="font-size:.78rem;letter-spacing:.06em;color:#bdbdbd">© 2026 NAVA Vision is a Melano International Pty Ltd brand · ABN 90 642 265 370</span><a href="/privacy">Privacy</a><a href="/accessibility">Accessibility</a><a href="/website-terms">Website Terms</a><a href="/cookies">Cookies</a><a href="/ai-policy">AI Policy</a></div>
+  </div>
+</footer>
+<script>/* NAVA header + footer links: real paths on nava.vision, Claude page links while building */(function(){if(/(^|\.)nava\.vision$/.test(location.hostname))return;var M={"/":"https://claude.ai/artifact/9EsUWRdxVJCC5YrLY9n4Rw","/events":"https://claude.ai/artifact/44dW7ycGzHYtGKLEe4errc","/work-with-me":"https://claude.ai/artifact/5dpHtDb6spgsEusfLNWBsq","/whats-possible":"https://claude.ai/artifact/XRk89DT6uVWV7eKAXdcYx2","/find-an-event":"https://claude.ai/artifact/XRk89DT6uVWV7eKAXdcYx2","/connect":"https://claude.ai/artifact/9YmJuUDRkKzNBpp9HJ19N5","/event-terms":"https://claude.ai/artifact/XQtvHQASiD8gU6G4TFL5Dh","/booking-and-cancellation":"https://claude.ai/artifact/PHP2s6fVPAQebkfVrsL9JU","/privacy":"https://claude.ai/artifact/HbSpapa5PdPcEveERSmbyW","/accessibility":"https://claude.ai/artifact/JpSTVtG2ZhckgSwmozCHJn","/website-terms":"https://claude.ai/artifact/896tGKmPXoAS2pUHVS8e8M","/cookies":"https://claude.ai/artifact/85i9MVxEi26GyF9cmdDspW","/ai-policy":"https://claude.ai/artifact/Md84QEgMzxDtpVuA6oWKLa","/code-of-conduct":"https://claude.ai/artifact/JJrQQ5t6iF4GR3fK8me7t3","/photography-and-media":"https://claude.ai/artifact/6PqfwfQXL6FwZEEaEJG3Qm","/podcast":"https://claude.ai/artifact/CwSMPaRbL41fLhbfwbytt5"};document.querySelectorAll('.nf a[href^="/"],#nvm-hdr a[href^="/"],nav .menu a[href^="/"],a.logo[href^="/"]').forEach(function(a){var u=M[a.getAttribute('href')];if(u){a.href=u;a.target='_top';}else{a.addEventListener('click',function(e){e.preventDefault();});a.style.opacity='.55';a.title='Page not built yet';}});})();</script>
+<!-- NAVA FOOTER END -->
+<script id="nvm-script">(function(){var t=document.getElementById("nvm-toggle"),m=document.querySelector("#nvm-hdr .nvm-menu");var X='<line x1="3" y1="6" x2="21" y2="18"/><line x1="3" y1="18" x2="21" y2="6"/>',B='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';if(t&&m){t.addEventListener("click",function(){var o=m.classList.toggle("nvm-is-open");t.setAttribute("aria-expanded",o);t.querySelector("svg").innerHTML=o?X:B;});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("nvm-is-open");t.setAttribute("aria-expanded","false");t.querySelector("svg").innerHTML=B;});});}if(/(^|\.)nava\.vision$/.test(location.hostname))return;var M={'/':'https://claude.ai/artifact/9EsUWRdxVJCC5YrLY9n4Rw','/events':'https://claude.ai/artifact/44dW7ycGzHYtGKLEe4errc','/events/online':'https://claude.ai/artifact/Fw4B9PUp35AvFadXUwf54V','/events/online/disruptions':'https://claude.ai/artifact/GZpCocispSQdUizZkDWned','/events/online/thresholds':'https://claude.ai/artifact/35dBYAmj2fSW2HyzoYhJVi','/events/in-person':'https://claude.ai/artifact/HSqrygiPr2Rj6NcPWyZmQt','/work-with-me':'https://claude.ai/artifact/5dpHtDb6spgsEusfLNWBsq','/work-with-me/revolutions':'https://claude.ai/artifact/4VWn9hDzviACodLy6M3vXk','/find-an-event':'https://claude.ai/artifact/XRk89DT6uVWV7eKAXdcYx2','/whats-possible':'https://claude.ai/artifact/XRk89DT6uVWV7eKAXdcYx2','/book':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t','/book/belonging':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#belonging','/book/meaning':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#meaning','/book/why':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#why','/book/purpose':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#purpose','/book/trust':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#trust','/book/love':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#love','/book/vision':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#vision','/book/sovereignty':'https://claude.ai/artifact/G87YMxLg5aC1sVzbzoto3t#sovereignty'};var F={'/work-with-me':'https://claude.ai/artifact/5dpHtDb6spgsEusfLNWBsq','/connect':'https://claude.ai/artifact/9YmJuUDRkKzNBpp9HJ19N5','/event-terms':'https://claude.ai/artifact/XQtvHQASiD8gU6G4TFL5Dh','/booking-and-cancellation':'https://claude.ai/artifact/PHP2s6fVPAQebkfVrsL9JU','/privacy':'https://claude.ai/artifact/HbSpapa5PdPcEveERSmbyW','/accessibility':'https://claude.ai/artifact/JpSTVtG2ZhckgSwmozCHJn','/website-terms':'https://claude.ai/artifact/896tGKmPXoAS2pUHVS8e8M','/cookies':'https://claude.ai/artifact/85i9MVxEi26GyF9cmdDspW','/ai-policy':'https://claude.ai/artifact/Md84QEgMzxDtpVuA6oWKLa','/code-of-conduct':'https://claude.ai/artifact/JJrQQ5t6iF4GR3fK8me7t3','/photography-and-media':'https://claude.ai/artifact/6PqfwfQXL6FwZEEaEJG3Qm'};document.querySelectorAll("#nvm-hdr a[href^=\"/\"],#nvm-ftr a[href^=\"/\"]").forEach(function(a){var u=M[a.getAttribute("href")];if(u){a.href=u;}});document.querySelectorAll("#nvm-ftr a[data-launch-href]").forEach(function(a){var u=F[a.getAttribute("data-launch-href")];if(!u)return;a.href=u;a.addEventListener("click",function(e){e.stopImmediatePropagation();},true);});})();</script>
+<!-- NVM FOOTER END --></body>
+</html>
