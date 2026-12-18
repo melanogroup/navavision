@@ -301,5 +301,5 @@ td.note{color:#4A2F52;font-size:.85rem;min-width:16rem}
 })();
 </script>
 
-<script>(function(){var L=["/", "/accessibility", "/ai-policy", "/booking-and-cancellation", "/code-of-conduct", "/cookies", "/event-terms", "/events", "/events/in-person", "/events/online", "/events/online/disruptions", "/events/online/rites", "/events/online/thresholds", "/photography-and-media", "/privacy", "/website-terms", "/whats-possible", "/connect", "/find-an-event"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href'),p=h.split(/[?#]/)[0].replace(/\/$/,'')||'/';if(L.indexOf(p)<0)a.setAttribute('href','/#launch');},true);})();</script>
+<script>/* LAUNCH GATE: every link on this site goes to the countdown until launch */(function(){function go(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||h==="/#launch")return;if(/^(mailto:|tel:)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(e){return}if(u.host!==location.host)return;a.setAttribute("href","/#launch")}function all(){document.querySelectorAll("a[href]").forEach(go)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)go(a)},true);if(document.readyState!=="loading")all();else document.addEventListener("DOMContentLoaded",all)})();</script>
 </body></html>
