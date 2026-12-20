@@ -329,6 +329,19 @@ figcaption{margin-top:.9rem}
 #stubs .dt:nth-child(6) .dt-line,#stubs .dt:nth-child(8) .dt-line{font-size:4.2cqw;left:6%;right:6%}
 #stubs .dt:nth-child(6) .dt-go,#stubs .dt:nth-child(8) .dt-go{width:7cqw;height:7cqw}
 @media(max-width:760px){#stubs .dtiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1/4}}
+/* MOBILE 8 BUTTONS · 20 Dec (Nava): bento on desktop only. On phones, 8 equal square buttons, 2 x 4, all in one frame, same style as the eight parts on NV—Mballing: Framework. */
+@media(max-width:760px){
+#stubs .dtiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;aspect-ratio:auto;gap:12px;width:100%;max-width:calc((100svh - 76px) / 2 + 12px);margin-left:auto;margin-right:auto}
+#stubs .dtiles .dt:nth-child(n){grid-column:auto!important;grid-row:auto!important;height:auto;aspect-ratio:1/1}
+#stubs .dtiles .dt:nth-child(n) .dt-in,#stubs .dtiles .dt:nth-child(n) .dt-book{height:100%;aspect-ratio:1/1}
+#stubs .dtiles .dt:nth-child(n) .dt-front,#stubs .dtiles .dt:nth-child(n) .dt-back{border-width:1px!important;border-radius:14px!important}
+#stubs .dtiles .dt:nth-child(n) .dt-book{border-radius:14px}
+#stubs .dtiles .dt:nth-child(n) .dt-front img{height:auto!important;width:40%!important;max-width:none;top:40%!important}
+#stubs .dtiles .dt:nth-child(n) .dt-name{height:auto!important;top:auto;bottom:14%;background:none;font-size:clamp(1.05rem,4.8vw,1.4rem);letter-spacing:.02em;white-space:nowrap}
+#stubs .dtiles .dt:nth-child(n) .dt-line{height:80%!important;left:8%!important;right:8%!important;font-size:7.4cqw!important}
+#stubs .dtiles .dt:nth-child(n) .dt-stripe{height:20%!important}
+#stubs .dtiles .dt:nth-child(n) .dt-go{top:90%!important;width:11cqw!important;height:11cqw!important}
+}
 /* What's Possible on Home: inside the page margins, lined up with the posters */
 body .wpb{padding-top:clamp(3rem,7vw,5.5rem)}
 body .wpb-foot{padding-bottom:0}
