@@ -994,7 +994,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">Single Event</p><p class="mt-n" data-f="title"></p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">$69<small>USD</small></p><p class="mt-d">Two hours live online</p><a class="mt-b" href="#ticket">Book this event</a></div>
+          <div class="mt-foot"><p class="mt-p">$69<small>USD</small></p><p class="mt-d">Two hours live online</p><a class="mt-b" href="/#launch">Bookings open soon</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1003,7 +1003,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">5 Stack</p><p class="mt-n">Any 5 events</p><p class="mt-d">Online or at Dancing&nbsp;Zen</p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">30% off</p><p class="mt-d">Five events. Multiple themes.</p><a class="mt-b" href="#ticket">Build your 5</a></div>
+          <div class="mt-foot"><p class="mt-p">30% off</p><p class="mt-d">Five events. Multiple themes.</p><a class="mt-b" href="/#launch">Build your 5</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1012,7 +1012,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">1:1 Add-on</p><p class="mt-n">Private 1:1</p><p class="mt-d">Only with a 5&nbsp;stack</p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">20% off</p><p class="mt-d">1:1 online Vision Constellation</p><a class="mt-b" href="#ticket">Add your 1:1</a></div>
+          <div class="mt-foot"><p class="mt-p">20% off</p><p class="mt-d">1:1 online Vision Constellation</p><a class="mt-b" href="/#launch">Add your 1:1</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1275,8 +1275,8 @@ var LEAVE={"The Shape of You": "A better sense of what you edit out when you wan
 var start=0;EV.forEach(function(e,i){if(location.hash==='#'+e.slug)start=i});
 render(start);
 
-/* dates: this event's four 2027 Wednesdays (Online Dates 2027), Sydney time + visitor's time */
-var DATES={"The Shape of You": ["2027-04-06T22:30Z", "2027-06-08T22:30Z", "2027-08-10T22:30Z", "2027-10-12T21:30Z"], "Close To You": ["2027-04-13T22:30Z", "2027-06-15T22:30Z", "2027-08-17T22:30Z", "2027-10-19T21:30Z"], "It's Time For Liberation": ["2027-04-20T22:30Z", "2027-06-22T22:30Z", "2027-08-24T22:30Z", "2027-10-26T21:30Z"], "Price Tag": ["2027-03-02T21:30Z", "2027-05-04T22:30Z", "2027-07-06T22:30Z", "2027-09-07T22:30Z"], "A Matter of Trust": ["2027-03-09T21:30Z", "2027-05-11T22:30Z", "2027-07-13T22:30Z", "2027-09-14T22:30Z"], "Love is in the Care": ["2027-03-16T21:30Z", "2027-05-18T22:30Z", "2027-07-20T22:30Z", "2027-09-21T22:30Z"], "Chain Reaction": ["2027-03-23T21:30Z", "2027-05-25T22:30Z", "2027-07-27T22:30Z", "2027-09-28T22:30Z"], "Sensual Revolution": ["2027-03-30T21:30Z", "2027-06-01T22:30Z", "2027-08-03T22:30Z", "2027-10-05T21:30Z"]};
+/* dates: this event's three 2027 Wednesdays from 30 April (Cycle 1, March and April, removed 27 Dec) (Online Dates 2027), Sydney time + visitor's time */
+var DATES={"The Shape of You": ["2027-06-08T22:30Z", "2027-08-10T22:30Z", "2027-10-12T21:30Z"], "Close To You": ["2027-06-15T22:30Z", "2027-08-17T22:30Z", "2027-10-19T21:30Z"], "It's Time For Liberation": ["2027-06-22T22:30Z", "2027-08-24T22:30Z", "2027-10-26T21:30Z"], "Price Tag": ["2027-05-04T22:30Z", "2027-07-06T22:30Z", "2027-09-07T22:30Z"], "A Matter of Trust": ["2027-05-11T22:30Z", "2027-07-13T22:30Z", "2027-09-14T22:30Z"], "Love is in the Care": ["2027-05-18T22:30Z", "2027-07-20T22:30Z", "2027-09-21T22:30Z"], "Chain Reaction": ["2027-05-25T22:30Z", "2027-07-27T22:30Z", "2027-09-28T22:30Z"], "Sensual Revolution": ["2027-06-01T22:30Z", "2027-08-03T22:30Z", "2027-10-05T21:30Z"]};
 var SYD='Australia/Sydney',PT='America/Los_Angeles';
 function fmt(d,tz,o){o=Object.assign({},o);if(tz)o.timeZone=tz;var s=d.toLocaleString('en-AU',o);if(o.month==='short')s=s.replace(/\bJune\b/,'Jun').replace(/\bJuly\b/,'Jul').replace(/\bSept\b/,'Sep');return s.replace(/\s?(am|pm)/i,function(x){return ' '+x.trim().toLowerCase()}).replace(/,/g,'')}
 function tm(d,tz){return fmt(d,tz,{hour:'numeric',minute:'2-digit'})}

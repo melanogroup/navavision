@@ -1017,7 +1017,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">Single Event</p><p class="mt-n" data-f="title"></p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">$69<small>USD</small></p><p class="mt-d">Two hours, guided online</p><a class="mt-b" href="#ticket">Book this event</a></div>
+          <div class="mt-foot"><p class="mt-p">$69<small>USD</small></p><p class="mt-d">Two hours, guided online</p><a class="mt-b" href="/#launch">Bookings open soon</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1026,7 +1026,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">5 Stack</p><p class="mt-n">Any 5 events</p><p class="mt-d">Online or at Dancing&nbsp;Zen</p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">30% off</p><p class="mt-d">Five events. Multiple themes.</p><a class="mt-b" href="#ticket">Build your 5</a></div>
+          <div class="mt-foot"><p class="mt-p">30% off</p><p class="mt-d">Five events. Multiple themes.</p><a class="mt-b" href="/#launch">Build your 5</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1035,7 +1035,7 @@ details.hx-pnote p{margin-top:.6rem;max-width:90ch}
         <div class="mt-c">
           <div class="mt-top"><p class="mt-k">1:1 Add-on</p><p class="mt-n">Private 1:1</p><p class="mt-d">Only with a 5&nbsp;stack</p></div>
           <div class="mt-tear" aria-hidden="true"></div>
-          <div class="mt-foot"><p class="mt-p">20% off</p><p class="mt-d">1:1 online Vision Constellation</p><a class="mt-b" href="#ticket">Add your 1:1</a></div>
+          <div class="mt-foot"><p class="mt-p">20% off</p><p class="mt-d">1:1 online Vision Constellation</p><a class="mt-b" href="/#launch">Add your 1:1</a></div>
         </div>
         <i class="mt-o l" aria-hidden="true"></i><i class="mt-o r" aria-hidden="true"></i>
       </article>
@@ -1299,8 +1299,8 @@ var LEAVE={"Rites of Freedom": "The goodbye you never got to say.", "Rites of Wi
 var start=0;EV.forEach(function(e,i){if(location.hash==='#'+e.slug)start=i});
 render(start);
 
-/* dates: this event's four 2027 Wednesdays (Online Dates 2027), Sydney time + visitor's time */
-var DATES={"Rites of Grace": ["2027-03-03T00:00Z", "2027-05-05T01:00Z", "2027-07-07T01:00Z", "2027-09-08T01:00Z"], "Rites of Reverence": ["2027-03-10T00:00Z", "2027-05-12T01:00Z", "2027-07-14T01:00Z", "2027-09-15T01:00Z"], "Rites of Freedom": ["2027-03-17T00:00Z", "2027-05-19T01:00Z", "2027-07-21T01:00Z", "2027-09-22T01:00Z"], "Rites of Wisdom": ["2027-03-24T00:00Z", "2027-05-26T01:00Z", "2027-07-28T01:00Z", "2027-09-29T01:00Z"], "Rites of Groove": ["2027-03-31T00:00Z", "2027-06-02T01:00Z", "2027-08-04T01:00Z", "2027-10-06T00:00Z"], "Rites of Plenty": ["2027-04-07T01:00Z", "2027-06-09T01:00Z", "2027-08-11T01:00Z", "2027-10-13T00:00Z"], "Rites of Wonder": ["2027-04-14T01:00Z", "2027-06-16T01:00Z", "2027-08-18T01:00Z", "2027-10-20T00:00Z"], "Rites of Truth": ["2027-04-21T01:00Z", "2027-06-23T01:00Z", "2027-08-25T01:00Z", "2027-10-27T00:00Z"]};
+/* dates: this event's three 2027 Wednesdays from 30 April (Cycle 1, March and April, removed 27 Dec) (Online Dates 2027), Sydney time + visitor's time */
+var DATES={"Rites of Grace": ["2027-05-05T01:00Z", "2027-07-07T01:00Z", "2027-09-08T01:00Z"], "Rites of Reverence": ["2027-05-12T01:00Z", "2027-07-14T01:00Z", "2027-09-15T01:00Z"], "Rites of Freedom": ["2027-05-19T01:00Z", "2027-07-21T01:00Z", "2027-09-22T01:00Z"], "Rites of Wisdom": ["2027-05-26T01:00Z", "2027-07-28T01:00Z", "2027-09-29T01:00Z"], "Rites of Groove": ["2027-06-02T01:00Z", "2027-08-04T01:00Z", "2027-10-06T00:00Z"], "Rites of Plenty": ["2027-06-09T01:00Z", "2027-08-11T01:00Z", "2027-10-13T00:00Z"], "Rites of Wonder": ["2027-06-16T01:00Z", "2027-08-18T01:00Z", "2027-10-20T00:00Z"], "Rites of Truth": ["2027-06-23T01:00Z", "2027-08-25T01:00Z", "2027-10-27T00:00Z"]};
 var SYD='Australia/Sydney',PT='America/Los_Angeles';
 function fmt(d,tz,o){o=Object.assign({},o);if(tz)o.timeZone=tz;var s=d.toLocaleString('en-AU',o);if(o.month==='short')s=s.replace(/\bJune\b/,'Jun').replace(/\bJuly\b/,'Jul').replace(/\bSept\b/,'Sep');return s.replace(/\s?(am|pm)/i,function(x){return ' '+x.trim().toLowerCase()}).replace(/,/g,'')}
 function tm(d,tz){return fmt(d,tz,{hour:'numeric',minute:'2-digit'})}
