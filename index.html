@@ -440,7 +440,7 @@ footer{border-top:1px solid #1f1f1f;padding:3rem 0 4rem}
   </div>
 </section>
 
-<!-- COUNTDOWN · bookings open 8 Jan 2027, Adelaide time (Website Launches, decided 9 Dec) -->
+<!-- COUNTDOWN · first events Fri 30 April 2027, 6pm Adelaide (EVENTS_MASTER_2027, Dates, Cycle 2). Counts to the first event, not to bookings. When bookings have a date, change the words here and t in the script below -->
 <style>
 html{scroll-behavior:smooth}
 .cd-sec{scroll-margin-top:72px;background:var(--black);padding:clamp(48px,8vw,88px) 20px;text-align:center;border-top:1px solid rgba(185,160,105,.3);border-bottom:1px solid rgba(185,160,105,.3)}
@@ -450,16 +450,22 @@ html{scroll-behavior:smooth}
 .cd-unit{display:flex;flex-direction:column;align-items:center;min-width:72px}
 .cd-num{font-family:var(--font-display);font-weight:600;color:var(--gold);font-size:clamp(2.75rem,8vw,4.5rem);line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .cd-name{font-family:'Montserrat',Arial,sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:8px}
+.cd-note{color:#fff;font-size:1.05rem;line-height:1.5;max-width:34ch;margin:clamp(28px,5vw,44px) auto 1.25rem}
+.cd-small{color:#C9C4CC;font-size:.875rem;line-height:1.6;max-width:46ch;margin:1.1rem auto 0}
+.cd-small a{color:#DDD1DE;text-decoration:underline;text-underline-offset:3px}
 </style>
 <section class="cd-sec" id="launch" aria-label="Launch countdown">
-  <p class="eyebrow">Bookings open</p>
-  <h2 class="cd-title">8 January 2027</h2>
+  <p class="eyebrow">First events</p>
+  <h2 class="cd-title">30 April 2027</h2>
   <div class="cd-wrap" role="timer" aria-live="off">
     <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-name">Days</span></div>
     <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-name">Hours</span></div>
     <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-name">Minutes</span></div>
     <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-name">Seconds</span></div>
   </div>
+  <p class="cd-note">Bookings open before&nbsp;then. Send us an email and we&rsquo;ll tell you&nbsp;when.</p>
+  <a class="btn btn-gold" href="mailto:events@nava.vision?subject=Tell%20me%20when%20bookings%20open&amp;body=Please%20email%20me%20when%20bookings%20open%20for%20the%20events%20starting%2030%20April%202027.">Be first to&nbsp;know</a>
+  <p class="cd-small">Or write to <a href="mailto:events@nava.vision">events@nava.vision</a>. We&rsquo;ll only use your email for NAVA Vision news. <a href="/privacy">Privacy</a></p>
 </section>
 
 <!-- THREE CARDS · same component as Events (decided 20 Dec): drop to By theme, By format, What's Possible -->
@@ -498,7 +504,7 @@ a.tri-c:hover .tri-x,a.tri-c:focus-visible .tri-x,a.tri-c:hover .tri-n,a.tri-c:f
   </div>
 </section>
 
-<script>(function(){var t=new Date('2027-01-08T00:00:00+10:30').getTime();function p(n){return n<10?'0'+n:''+n}function u(){var s=Math.max(0,Math.floor((t-Date.now())/1000));document.getElementById('cd-days').textContent=Math.floor(s/86400);document.getElementById('cd-hours').textContent=p(Math.floor(s%86400/3600));document.getElementById('cd-mins').textContent=p(Math.floor(s%3600/60));document.getElementById('cd-secs').textContent=p(s%60);if(s===0)clearInterval(i);}u();var i=setInterval(u,1000);})();</script>
+<script>(function(){var t=new Date('2027-04-30T18:00:00+09:30').getTime();function p(n){return n<10?'0'+n:''+n}function u(){var s=Math.max(0,Math.floor((t-Date.now())/1000));document.getElementById('cd-days').textContent=Math.floor(s/86400);document.getElementById('cd-hours').textContent=p(Math.floor(s%86400/3600));document.getElementById('cd-mins').textContent=p(Math.floor(s%3600/60));document.getElementById('cd-secs').textContent=p(s%60);if(s===0)clearInterval(i);}u();var i=setInterval(u,1000);})();</script>
 
 <style id="ns-statement">/* Statement inside the note (Nava, 19 Dec): bold first, gentle after */
 .ns-q{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:clamp(2.2rem,4vw,3.6rem);line-height:.92;color:#000;max-width:16ch;margin:0 0 clamp(2rem,4vw,3rem)}
@@ -830,5 +836,5 @@ function run(){if(busy)return;busy=1;if(mo)mo.disconnect();C.forEach(function(c)
 var O={childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']},t;function later(){cancelAnimationFrame(t);t=requestAnimationFrame(function(){t=requestAnimationFrame(run)})}
 function go(){mo=new MutationObserver(later);run();addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);addEventListener('load',later)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
-<script>/* LAUNCH GATE: every link on this site goes to the countdown until launch */(function(){function go(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||h==="/#launch")return;if(/^(mailto:|tel:)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(e){return}if(u.host!==location.host)return;a.setAttribute("href","/#launch")}function all(){document.querySelectorAll("a[href]").forEach(go)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)go(a)},true);if(document.readyState!=="loading")all();else document.addEventListener("DOMContentLoaded",all)})();</script>
+<script>/* LAUNCH GATE: every link on this site goes to the countdown until launch */(function(){function go(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||h==="/#launch"||h==="/privacy")return;if(/^(mailto:|tel:)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(e){return}if(u.host!==location.host)return;a.setAttribute("href","/#launch")}function all(){document.querySelectorAll("a[href]").forEach(go)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)go(a)},true);if(document.readyState!=="loading")all();else document.addEventListener("DOMContentLoaded",all)})();</script>
 </body></html>
